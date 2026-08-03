@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insight Medicine — макет</title>
+<style>
+  :root{
+    --bg:#ffffff;
+    --bg-alt:#f6f4f2;
+    --ink:#1c1b1a;
+    --ink-soft:#5f5b57;
+    --line:#e2ddd8;
+    --accent:#8e2f52;      /* эозин */
+    --accent-soft:#f3e7ec;
+    --violet:#3b3560;      /* гематоксилин */
+    --radius:6px;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Segoe UI",Inter,system-ui,-apple-system,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  h1,h2,h3{line-height:1.2;font-weight:600;letter-spacing:-0.01em}
+  .muted{color:var(--ink-soft)}
+
+  /* ---------- NAV ---------- */
+  header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:32px;height:68px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;
+    letter-spacing:-0.02em;cursor:pointer;color:inherit;text-decoration:none}
+  .logo .mark{width:30px;height:30px;border-radius:50%;flex:none;
+    background:radial-gradient(circle at 32% 32%, var(--accent) 0 38%, var(--violet) 39% 100%);
+    box-shadow:inset 0 0 0 3px #fff}
+  .logo small{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink-soft);font-weight:500}
+  nav.links{display:flex;gap:26px;margin-left:auto;font-size:14.5px}
+  nav.links a{color:var(--ink-soft);text-decoration:none;padding:4px 0;
+    border-bottom:2px solid transparent;cursor:pointer;transition:.15s}
+  nav.links a:hover{color:var(--ink)}
+  nav.links a.active{color:var(--ink);font-weight:600;border-color:var(--accent)}
+  .nav-auth{display:flex;gap:10px;align-items:center;margin-left:24px}
+  .btn{font:inherit;font-size:14px;padding:8px 16px;border-radius:var(--radius);
+    border:1px solid var(--line);background:#fff;color:var(--ink);
+    text-decoration:none;display:inline-block;cursor:pointer;transition:.15s}
+  .btn:hover{border-color:var(--ink-soft)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{background:#7a2745;border-color:#7a2745}
+  .btn.ghost{color:var(--ink-soft)}
+  .btn.static{cursor:default}
+  .btn.static:hover{border-color:var(--line)}
+  .burger{display:none;margin-left:auto;width:40px;height:40px;border:1px solid var(--line);
+    border-radius:var(--radius);background:#fff;cursor:pointer;
+    flex-direction:column;justify-content:center;align-items:center;gap:4px}
+  .burger i{display:block;width:16px;height:1.5px;background:var(--ink)}
+
+  /* ---------- PAGES ---------- */
+  .page{display:none;animation:fade .2s ease}
+  .page.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  .pagehead{padding:44px 0 8px;border-bottom:1px solid var(--line);background:var(--bg-alt)}
+  .crumbs{font-size:13px;color:var(--ink-soft);margin-bottom:10px}
+  .crumbs a{color:var(--ink-soft);text-decoration:none;cursor:pointer}
+  .crumbs a:hover{color:var(--accent)}
+  .pagehead h1{font-size:34px;margin-bottom:10px}
+  .pagehead p{color:var(--ink-soft);max-width:62ch;padding-bottom:36px}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:64px 0 56px;border-bottom:1px solid var(--line)}
+  .hero .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+  .hero h1{font-size:44px;max-width:16ch}
+  .hero p.lead{margin-top:18px;max-width:56ch;font-size:17px;color:var(--ink-soft)}
+  .hero-actions{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+  .photo{
+    margin-top:44px;height:340px;border:1px solid var(--line);border-radius:var(--radius);
+    background:repeating-linear-gradient(45deg,#faf8f7 0 12px,#f2eeeb 12px 24px);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+    color:var(--ink-soft)}
+  .photo .ph-title{font-size:15px;font-weight:600;color:var(--ink)}
+  .photo .ph-sub{font-size:13px}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:72px 0;border-bottom:1px solid var(--line)}
+  section.alt{background:var(--bg-alt)}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px;flex-wrap:wrap}
+  .sec-head h2{font-size:28px}
+  .sec-head .link{margin-left:auto;font-size:14px;color:var(--accent);text-decoration:none;cursor:pointer}
+  .sec-sub{margin-bottom:36px;color:var(--ink-soft);max-width:62ch}
+
+  /* О нас */
+  .about{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:start}
+  .about p+p{margin-top:14px}
+  .facts{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .fact{background:#fff;padding:20px 22px}
+  .fact b{display:block;font-size:26px;font-weight:600;color:var(--accent)}
+  .fact span{font-size:13.5px;color:var(--ink-soft)}
+
+  /* Команда */
+  .team{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px}
+  .member{text-align:center}
+  .member .av{height:170px;border-radius:var(--radius);border:1px solid var(--line);
+    background:repeating-linear-gradient(45deg,#faf8f7 0 10px,#f2eeeb 10px 20px);
+    display:grid;place-items:center;font-size:12px;color:var(--ink-soft);margin-bottom:12px}
+  .member b{display:block;font-size:15px}
+  .member span{font-size:13px;color:var(--ink-soft)}
+
+  /* Услуги */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;
+    display:flex;flex-direction:column;min-height:230px}
+  .card .ico{width:38px;height:38px;border-radius:var(--radius);background:var(--accent-soft);
+    display:grid;place-items:center;margin-bottom:16px;font-size:18px}
+  .card h3{font-size:18px;margin-bottom:8px}
+  .card p{font-size:14.5px;color:var(--ink-soft);flex:1}
+  .card .more{margin-top:18px;font-size:14px;color:var(--accent);text-decoration:none;cursor:pointer}
+
+  /* Гисто-библиотека */
+  .lib-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+  .chip{font-size:13px;padding:6px 13px;border:1px solid var(--line);border-radius:100px;
+    background:#fff;color:var(--ink-soft);cursor:pointer;user-select:none;transition:.15s}
+  .chip:hover{border-color:var(--ink-soft)}
+  .chip.on{background:var(--violet);border-color:var(--violet);color:#fff}
+  .lib-layout{display:grid;grid-template-columns:220px 1fr;gap:32px;align-items:start}
+  .lib-nav{border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden;position:sticky;top:88px}
+  .lib-nav .lh{padding:12px 16px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink-soft);border-bottom:1px solid var(--line);background:var(--bg-alt)}
+  .lib-nav ul{list-style:none}
+  .lib-nav li{padding:9px 16px;font-size:14px;border-bottom:1px solid var(--line);
+    color:var(--ink-soft);cursor:pointer;transition:.15s}
+  .lib-nav li:last-child{border-bottom:0}
+  .lib-nav li:hover{background:var(--bg-alt);color:var(--ink)}
+  .lib-nav li.on{color:var(--ink);font-weight:600;box-shadow:inset 3px 0 0 var(--accent);background:var(--bg-alt)}
+  .slides{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .slide{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;
+    cursor:pointer;transition:.15s}
+  .slide:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .slide .img{height:130px;position:relative}
+  .slide .img .stain{position:absolute;right:6px;bottom:6px;font-size:10px;
+    background:rgba(0,0,0,.55);color:#fff;padding:2px 6px;border-radius:3px;letter-spacing:.05em}
+  .slide .cap{padding:10px 12px 12px}
+  .slide .cap b{display:block;font-size:13.5px;font-weight:600}
+  .slide .cap span{font-size:12px;color:var(--ink-soft)}
+  .t1{background:radial-gradient(circle at 20% 30%,#b8637f 0 4px,transparent 5px),
+      radial-gradient(circle at 62% 55%,#6b4b86 0 5px,transparent 6px),
+      radial-gradient(circle at 80% 20%,#c07d95 0 3px,transparent 4px),
+      linear-gradient(140deg,#e9c9d6,#cfa9c4)}
+  .t2{background:radial-gradient(circle at 35% 60%,#7a4b6b 0 6px,transparent 7px),
+      radial-gradient(circle at 70% 35%,#a8577a 0 4px,transparent 5px),
+      linear-gradient(160deg,#f0d6e0,#c99ab6)}
+  .t3{background:radial-gradient(circle at 50% 40%,#5d4a80 0 7px,transparent 8px),
+      radial-gradient(circle at 25% 75%,#93547d 0 4px,transparent 5px),
+      linear-gradient(120deg,#e3cbe0,#bb96be)}
+  .t4{background:radial-gradient(circle at 65% 65%,#8f3f63 0 5px,transparent 6px),
+      radial-gradient(circle at 30% 25%,#6a4a88 0 4px,transparent 5px),
+      linear-gradient(200deg,#eed2dc,#c8a2bd)}
+
+  /* Курсы */
+  .courses{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .course{border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden}
+  .course .top{height:8px;background:linear-gradient(90deg,var(--accent),var(--violet))}
+  .course .body{padding:22px}
+  .course .lvl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  .course h3{font-size:17px;margin:8px 0 8px}
+  .course p{font-size:14px;color:var(--ink-soft);margin-bottom:14px}
+  .course .meta{display:flex;gap:14px;font-size:13px;color:var(--ink-soft);
+    border-top:1px solid var(--line);padding-top:12px}
+
+  /* Клуб */
+  .club{display:grid;grid-template-columns:1fr .8fr;gap:48px;align-items:center;
+    background:var(--violet);color:#fff;border-radius:var(--radius);padding:44px}
+  .club h2{font-size:30px;margin-bottom:14px}
+  .club p{color:#d6d2e6;max-width:52ch;font-size:15.5px}
+  .club ul{margin:20px 0 26px;padding-left:18px;color:#d6d2e6;font-size:15px}
+  .club li{margin-bottom:6px}
+  .club .btn{background:#fff;border-color:#fff;color:var(--violet);font-weight:600}
+  .club .btn:hover{background:#efeef6;border-color:#efeef6}
+  .club-visual{height:220px;border:1px dashed rgba(255,255,255,.35);border-radius:var(--radius);
+    display:grid;place-items:center;font-size:13px;color:#b9b3d2;text-align:center;padding:16px}
+
+  /* Статьи */
+  .posts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .post{border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden;
+    cursor:pointer;transition:.15s}
+  .post:hover{border-color:var(--accent)}
+  .post .ph{height:110px;background:linear-gradient(135deg,#efe9ea,#e0d5dd)}
+  .post .body{padding:18px}
+  .post .tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  .post h3{font-size:16px;margin:8px 0 6px}
+  .post p{font-size:13.5px;color:var(--ink-soft)}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:#1c1b1a;color:#cfc9c4;padding:56px 0 28px}
+  .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+  footer h4{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#8d8681;
+    margin-bottom:14px;font-weight:600}
+  footer a{color:#cfc9c4;text-decoration:none;font-size:14.5px;display:block;margin-bottom:8px;cursor:pointer}
+  footer a:hover{color:#fff}
+  .fbrand .logo{color:#fff;margin-bottom:12px}
+  .fbrand .logo .mark{box-shadow:inset 0 0 0 3px #1c1b1a}
+  .fbrand p{font-size:14px;color:#8d8681;max-width:38ch}
+  .social{display:flex;gap:10px;margin-top:16px}
+  .social span{width:34px;height:34px;border:1px solid #3a3734;border-radius:var(--radius);
+    display:grid;place-items:center;font-size:12px;color:#cfc9c4}
+  .fbottom{margin-top:40px;padding-top:20px;border-top:1px solid #302d2a;
+    display:flex;justify-content:space-between;font-size:13px;color:#75706b;flex-wrap:wrap;gap:10px}
+
+  /* ---------- MODAL (просмотр препарата) ---------- */
+  .modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;
+    background:rgba(20,18,18,.72);padding:24px}
+  .modal.on{display:grid}
+  .modal-box{background:#fff;border-radius:var(--radius);max-width:900px;width:100%;overflow:hidden}
+  .modal-top{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+  .modal-top b{font-size:16px}
+  .modal-top .x{margin-left:auto;cursor:pointer;font-size:20px;color:var(--ink-soft);line-height:1}
+  .modal-img{height:380px}
+  .modal-body{padding:18px 20px;display:flex;gap:28px;flex-wrap:wrap;font-size:14px;color:var(--ink-soft)}
+  .modal-body div b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink)}
+
+  @media (max-width:900px){
+    .hero h1{font-size:32px}
+    .pagehead h1{font-size:28px}
+    .about,.club,.lib-layout{grid-template-columns:1fr}
+    .cards,.posts,.courses{grid-template-columns:1fr}
+    .slides,.team{grid-template-columns:repeat(2,1fr)}
+    .lib-nav{position:static}
+    .burger{display:flex}
+    .nav-auth{display:none}
+    nav.links{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;
+      border-bottom:1px solid var(--line);flex-direction:column;gap:0;padding:8px 24px 16px}
+    nav.links.open{display:flex}
+    nav.links a{padding:11px 0;border-bottom:1px solid var(--line)}
+    nav.links a.active{border-color:var(--accent)}
+    .fgrid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" data-go="home">
+      <div class="mark"></div>
+      <div>Insight Medicine<small>Pathology</small></div>
+    </a>
+    <button class="burger" id="burger"><i></i><i></i><i></i></button>
+    <nav class="links" id="menu">
+      <a data-go="home">Главная</a>
+      <a data-go="about">О нас</a>
+      <a data-go="services">Наши услуги</a>
+      <a data-go="library">Гисто-библиотека</a>
+      <a data-go="courses">Курсы</a>
+      <a data-go="articles">Статьи</a>
+      <a data-go="club">Клуб</a>
+    </nav>
+    <div class="nav-auth">
+      <span class="btn ghost static">Личный кабинет</span>
+      <span class="btn primary static">Регистрация</span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ ГЛАВНАЯ ============ -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Insight Medicine</div>
+      <h1>Здравствуйте! Мы — команда Insight Medicine</h1>
+      <p class="lead">Практическая патоморфология для врачей: гистологическая библиотека,
+         курсы, разбор клинических случаев и профессиональное сообщество.</p>
+      <div class="hero-actions">
+        <span class="btn primary" data-go="courses">Начать обучение</span>
+        <span class="btn" data-go="library">Смотреть библиотеку</span>
+      </div>
+      <div class="photo">
+        <div class="ph-title">ФОТО КОМАНДЫ</div>
+        <div class="ph-sub">общий снимок, горизонтальный, ~2400×1000 px</div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><h2>О нас</h2><a class="link" data-go="about">Подробнее →</a></div>
+      <div class="about">
+        <div>
+          <p class="muted">Insight Medicine — команда практикующих патологоанатомов и
+          преподавателей. Мы каждый день работаем со стеклом и знаем, чего не хватает
+          в учебниках: живых примеров, разборов сложных случаев и понятного языка.</p>
+          <p class="muted">Наша задача — собрать в одном месте всё, что нужно врачу для
+          уверенной морфологической диагностики: систематизированный атлас препаратов,
+          пошаговые курсы, актуальную литературу и среду, где можно обсудить случай с коллегами.</p>
+        </div>
+        <div class="facts">
+          <div class="fact"><b>1 200+</b><span>препаратов в библиотеке</span></div>
+          <div class="fact"><b>9</b><span>направлений патологии</span></div>
+          <div class="fact"><b>150+</b><span>разобранных случаев</span></div>
+          <div class="fact"><b>500+</b><span>участников клуба</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="sec-head"><h2>Наши услуги</h2><a class="link" data-go="services">Все услуги →</a></div>
+      <p class="sec-sub">Четыре направления работы — от справочного атласа до живого сообщества.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="ico">🔬</div><h3>Гисто-библиотека</h3>
+          <p>Систематизированный атлас макро- и микрофотографий по органам и нозологиям
+             с описаниями, окрасками и ИГХ-панелями.</p>
+          <a class="more" data-go="library">Перейти в библиотеку →</a>
+        </div>
+        <div class="card">
+          <div class="ico">🎓</div><h3>Курсы обучения</h3>
+          <p>Модульные курсы по общей, гинекологической, дерматологической и
+             гастроинтестинальной патологии с тестами и сертификатом.</p>
+          <a class="more" data-go="courses">Смотреть курсы →</a>
+        </div>
+        <div class="card">
+          <div class="ico">📄</div><h3>Статьи и литература</h3>
+          <p>Обзоры, переводы, чек-листы и подборки рекомендованных руководств
+             и классификаций ВОЗ.</p>
+          <a class="more" data-go="articles">Читать →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><h2>Из библиотеки</h2><a class="link" data-go="library">Все препараты →</a></div>
+      <p class="sec-sub">Примеры препаратов с описанием, окраской и увеличением.</p>
+      <div class="slides">
+        <div class="slide"><div class="img t1"><span class="stain">H&amp;E</span></div>
+          <div class="cap"><b>Эндометриоидная карцинома</b><span>Матка · ×100</span></div></div>
+        <div class="slide"><div class="img t2"><span class="stain">H&amp;E</span></div>
+          <div class="cap"><b>Лейомиома</b><span>Матка · ×40</span></div></div>
+        <div class="slide"><div class="img t3"><span class="stain">H&amp;E</span></div>
+          <div class="cap"><b>Серозная цистаденома</b><span>Яичник · ×100</span></div></div>
+        <div class="slide"><div class="img t4"><span class="stain">p16</span></div>
+          <div class="cap"><b>CIN III</b><span>Шейка матки · ×200</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="club">
+        <div>
+          <h2>Клуб Insight Pathology</h2>
+          <p>Закрытое профессиональное сообщество, где разбирают сложные и спорные случаи.</p>
+          <ul>
+            <li>Еженедельные онлайн-разборы случаев</li>
+            <li>Второе мнение коллег по вашему стеклу</li>
+            <li>Доступ к архиву записей и материалов</li>
+          </ul>
+          <span class="btn" data-go="club">Подробнее</span>
+        </div>
+        <div class="club-visual">Фото / кадр со встречи клуба<br>(4:3, ~1200×900 px)</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ О НАС ============ -->
+<div class="page" id="page-about">
+  <div class="pagehead"><div class="wrap">
+    <div class="crumbs"><a data-go="home">Главная</a> / О нас</div>
+    <h1>О нас</h1>
+    <p>Кто мы, зачем сделали Insight Medicine и для кого работаем.</p>
+  </div></div>
+  <section>
+    <div class="wrap">
+      <div class="about">
+        <div>
+          <p class="muted">Insight Medicine — команда практикующих патологоанатомов и
+          преподавателей. Мы каждый день работаем со стеклом и знаем, чего не хватает
+          в учебниках: живых примеров, разборов сложных случаев и понятного языка.</p>
+          <p class="muted">Наша задача — собрать в одном месте всё, что нужно врачу для
+          уверенной морфологической диагностики: систематизированный атлас препаратов,
+          пошаговые курсы, актуальную литературу и среду, где можно обсудить случай
+          с коллегами.</p>
+          <p class="muted">Проект открыт для ординаторов, практикующих патологоанатомов,
+          клиницистов и студентов старших курсов.</p>
+        </div>
+        <div class="facts">
+          <div class="fact"><b>1 200+</b><span>препаратов в библиотеке</span></div>
+          <div class="fact"><b>9</b><span>направлений патологии</span></div>
+          <div class="fact"><b>150+</b><span>разобранных случаев</span></div>
+          <div class="fact"><b>500+</b><span>участников клуба</span></div>
+        </div>
+      </div>
+      <div class="team">
+        <div class="member"><div class="av">фото 1×1</div><b>Имя Фамилия</b><span>Патологоанатом, к.м.н.</span></div>
+        <div class="member"><div class="av">фото 1×1</div><b>Имя Фамилия</b><span>Дерматопатолог</span></div>
+        <div class="member"><div class="av">фото 1×1</div><b>Имя Фамилия</b><span>Гинекопатология</span></div>
+        <div class="member"><div class="av">фото 1×1</div><b>Имя Фамилия</b><span>Методист курсов</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ УСЛУГИ ============ -->
+<div class="page" id="page-services">
+  <div class="pagehead"><div class="wrap">
+    <div class="crumbs"><a data-go="home">Главная</a> / Наши услуги</div>
+    <h1>Наши услуги</h1>
+    <p>Что мы даём врачу: атлас, обучение, материалы и сообщество.</p>
+  </div></div>
+  <section>
+    <div class="wrap">
+      <div class="cards">
+        <div class="card">
+          <div class="ico">🔬</div><h3>Гисто-библиотека</h3>
+          <p>Атлас макро- и микрофотографий по системам органов с описаниями,
+             окрасками и ИГХ-панелями. Поиск и фильтры по нозологии.</p>
+          <a class="more" data-go="library">Перейти в библиотеку →</a>
+        </div>
+        <div class="card">
+          <div class="ico">🎓</div><h3>Курсы обучения</h3>
+          <p>Модульные курсы с тестами после каждой темы, разбором клинических
+             случаев и сертификатом по завершении.</p>
+          <a class="more" data-go="courses">Смотреть курсы →</a>
+        </div>
+        <div class="card">
+          <div class="ico">📄</div><h3>Статьи и литература</h3>
+          <p>Обзоры, переводы, чек-листы и подборки руководств и классификаций ВОЗ.</p>
+          <a class="more" data-go="articles">Читать →</a>
+        </div>
+        <div class="card">
+          <div class="ico">👥</div><h3>Клуб Insight Pathology</h3>
+          <p>Профессиональное сообщество: онлайн-разборы, второе мнение коллег,
+             встречи с приглашёнными экспертами.</p>
+          <a class="more" data-go="club">Подробнее →</a>
+        </div>
+        <div class="card">
+          <div class="ico">🧫</div><h3>Консультация по стеклу</h3>
+          <p>Пересмотр препарата и второе мнение по сложному случаю.</p>
+          <a class="more">Оставить заявку →</a>
+        </div>
+        <div class="card">
+          <div class="ico">🏥</div><h3>Обучение для лабораторий</h3>
+          <p>Корпоративные программы для отделений патоморфологии и лабораторий.</p>
+          <a class="more">Запросить программу →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ БИБЛИОТЕКА ============ -->
+<div class="page" id="page-library">
+  <div class="pagehead"><div class="wrap">
+    <div class="crumbs"><a data-go="home">Главная</a> / Гисто-библиотека</div>
+    <h1>Гисто-библиотека</h1>
+    <p>Навигация по системам органов. Каждый препарат открывается в просмотрщике
+       с описанием, окраской и увеличением.</p>
+  </div></div>
+  <section>
+    <div class="wrap">
+      <div class="lib-toolbar">
+        <span class="chip on">Все</span><span class="chip">Макро</span>
+        <span class="chip">Микро</span><span class="chip">ИГХ</span>
+        <span class="chip">H&amp;E</span><span class="chip">PAS</span>
+        <span class="chip">Ван Гизон</span>
+      </div>
+      <div class="lib-layout">
+        <aside class="lib-nav">
+          <div class="lh">Системы органов</div>
+          <ul>
+            <li class="on">Женская половая система</li><li>Кожа</li><li>ЖКТ</li>
+            <li>Молочная железа</li><li>Лёгкие</li><li>Почки и мочевые пути</li>
+            <li>Печень</li><li>Лимфоидная ткань</li><li>ЦНС</li><li>Мягкие ткани и кость</li>
+          </ul>
+        </aside>
+        <div class="slides" id="slideGrid">
+          <div class="slide"><div class="img t1"><span class="stain">H&amp;E</span></div>
+            <div class="cap"><b>Эндометриоидная карцинома</b><span>Матка · ×100</span></div></div>
+          <div class="slide"><div class="img t2"><span class="stain">H&amp;E</span></div>
+            <div class="cap"><b>Лейомиома</b><span>Матка · ×40</span></div></div>
+          <div class="slide"><div class="img t3"><span class="stain">H&amp;E</span></div>
+            <div class="cap"><b>Серозная цистаденома</b><span>Яичник · ×100</span></div></div>
+          <div class="slide"><div class="img t4"><span class="stain">p16</span></div>
+            <div class="cap"><b>CIN III</b><span>Шейка матки · ×200</span></div></div>
+          <div class="slide"><div class="img t3"><span class="stain">H&amp;E</span></div>
+            <div class="cap"><b>Гиперплазия эндометрия</b><span>Матка · ×100</span></div></div>
+          <div class="slide"><div class="img t1"><span class="stain">H&amp;E</span></div>
+            <div class="cap"><b>Зрелая тератома</b><span>Яичник · ×40</span></div></div>
+          <div class="slide"><div class="img t4"><span class="stain">H&amp;E</span></div>
+            <div class="cap"><b>Хронический цервицит</b><span>Шейка матки · ×100</span></div></div>
+          <div class="slide"><div class="img t2"><span class="stain">H&amp;E</span></div>
+            <div class="cap"><b>Пузырный занос</b><span>Плацента · ×40</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ КУРСЫ ============ -->
+<div class="page" id="page-courses">
+  <div class="pagehead"><div class="wrap">
+    <div class="crumbs"><a data-go="home">Главная</a> / Курсы обучения</div>
+    <h1>Курсы обучения</h1>
+    <p>Модульные программы с тестами, разбором случаев и сертификатом.</p>
+  </div></div>
+  <section>
+    <div class="wrap">
+      <div class="courses">
+        <div class="course"><div class="top"></div><div class="body">
+          <div class="lvl">Базовый</div><h3>Общая патология</h3>
+          <p class="muted">Повреждение, воспаление, регенерация, опухолевый рост.</p>
+          <div class="meta"><span>8 модулей</span><span>24 ч</span></div></div></div>
+        <div class="course"><div class="top"></div><div class="body">
+          <div class="lvl">Продвинутый</div><h3>Гинекологическая патология</h3>
+          <p class="muted">Шейка матки, эндометрий, яичники, плацента.</p>
+          <div class="meta"><span>10 модулей</span><span>32 ч</span></div></div></div>
+        <div class="course"><div class="top"></div><div class="body">
+          <div class="lvl">Продвинутый</div><h3>Дерматопатология</h3>
+          <p class="muted">Клиника → дерматоскопия → гистология → диагноз.</p>
+          <div class="meta"><span>12 модулей</span><span>36 ч</span></div></div></div>
+        <div class="course"><div class="top"></div><div class="body">
+          <div class="lvl">Базовый</div><h3>Гастроинтестинальная патология</h3>
+          <p class="muted">Пищевод, желудок, кишечник, биопсийная диагностика.</p>
+          <div class="meta"><span>9 модулей</span><span>28 ч</span></div></div></div>
+        <div class="course"><div class="top"></div><div class="body">
+          <div class="lvl">Базовый</div><h3>Основы ИГХ</h3>
+          <p class="muted">Панели маркеров, интерпретация, типичные ошибки.</p>
+          <div class="meta"><span>6 модулей</span><span>18 ч</span></div></div></div>
+        <div class="course"><div class="top"></div><div class="body">
+          <div class="lvl">Практикум</div><h3>Клинические случаи</h3>
+          <p class="muted">Поставьте диагноз сами, затем сверьтесь с разбором.</p>
+          <div class="meta"><span>40 случаев</span><span>без срока</span></div></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ СТАТЬИ ============ -->
+<div class="page" id="page-articles">
+  <div class="pagehead"><div class="wrap">
+    <div class="crumbs"><a data-go="home">Главная</a> / Статьи и литература</div>
+    <h1>Статьи и литература</h1>
+    <p>Материалы, которые мы пишем и отбираем для практикующих врачей.</p>
+  </div></div>
+  <section>
+    <div class="wrap">
+      <div class="posts">
+        <div class="post"><div class="ph"></div><div class="body">
+          <div class="tag">Гинекопатология</div>
+          <h3>Дифференциальная диагностика гиперплазии эндометрия</h3>
+          <p class="muted">Ключевые критерии и типичные ошибки при оценке биоптата.</p></div></div>
+        <div class="post"><div class="ph"></div><div class="body">
+          <div class="tag">Методика</div>
+          <h3>ИГХ-панели: как выбрать минимально достаточную</h3>
+          <p class="muted">Практический подход к маркерам без лишних затрат.</p></div></div>
+        <div class="post"><div class="ph"></div><div class="body">
+          <div class="tag">Литература</div>
+          <h3>Что читать ординатору-патологоанатому</h3>
+          <p class="muted">Подборка руководств и классификаций ВОЗ с комментариями.</p></div></div>
+        <div class="post"><div class="ph"></div><div class="body">
+          <div class="tag">Дерматопатология</div>
+          <h3>Дерматоскопия и гистология: как читать вместе</h3>
+          <p class="muted">Корреляция клинических и морфологических признаков.</p></div></div>
+        <div class="post"><div class="ph"></div><div class="body">
+          <div class="tag">ЖКТ</div>
+          <h3>Биопсия желудка: протокол описания</h3>
+          <p class="muted">Что обязательно должно быть в заключении.</p></div></div>
+        <div class="post"><div class="ph"></div><div class="body">
+          <div class="tag">Практика</div>
+          <h3>Артефакты фиксации и как их не спутать</h3>
+          <p class="muted">Разбор частых ловушек преаналитики.</p></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ КЛУБ ============ -->
+<div class="page" id="page-club">
+  <div class="pagehead"><div class="wrap">
+    <div class="crumbs"><a data-go="home">Главная</a> / Клуб Insight Pathology</div>
+    <h1>Клуб Insight Pathology</h1>
+    <p>Закрытое профессиональное сообщество для разбора сложных случаев.</p>
+  </div></div>
+  <section>
+    <div class="wrap">
+      <div class="club">
+        <div>
+          <h2>Что входит в участие</h2>
+          <ul>
+            <li>Еженедельные онлайн-разборы случаев</li>
+            <li>Второе мнение коллег по вашему стеклу</li>
+            <li>Доступ к архиву записей и материалов</li>
+            <li>Встречи с приглашёнными экспертами</li>
+            <li>Чат сообщества и обмен препаратами</li>
+          </ul>
+          <span class="btn">Вступить в клуб</span>
+        </div>
+        <div class="club-visual">Фото / кадр со встречи клуба<br>(4:3, ~1200×900 px)</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <a class="logo" data-go="home"><div class="mark"></div><div>Insight Medicine<small>Pathology</small></div></a>
+        <p>Практическая патоморфология: библиотека, обучение и профессиональное сообщество.</p>
+        <div class="social"><span>IG</span><span>TG</span><span>YT</span></div>
+      </div>
+      <div>
+        <h4>Разделы</h4>
+        <a data-go="about">О нас</a>
+        <a data-go="services">Наши услуги</a>
+        <a data-go="library">Гисто-библиотека</a>
+        <a data-go="courses">Курсы обучения</a>
+        <a data-go="club">Клуб Insight Pathology</a>
+      </div>
+      <div>
+        <h4>Контакты</h4>
+        <a>info@insight-medicine.kz</a>
+        <a>+7 (___) ___-__-__</a>
+        <a>Instagram: @insight.medicine</a>
+        <a>г. ______, ул. ______</a>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span>© 2026 Insight Medicine. Все права защищены.</span>
+      <span>Политика конфиденциальности · Публичная оферта</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MODAL ============ -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <div class="modal-top"><b id="mTitle">Препарат</b><span class="x" id="mClose">✕</span></div>
+    <div class="modal-img t1" id="mImg"></div>
+    <div class="modal-body">
+      <div><b>Орган</b><span id="mOrgan">—</span></div>
+      <div><b>Окраска</b><span id="mStain">—</span></div>
+      <div><b>Увеличение</b><span id="mZoom">—</span></div>
+      <div><b>Источник</b><span>Архив Insight Medicine</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* --- переключение страниц --- */
+  function go(id){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    var el = document.getElementById('page-'+id);
+    (el || document.getElementById('page-home')).classList.add('active');
+    document.querySelectorAll('nav.links a').forEach(a=>
+      a.classList.toggle('active', a.dataset.go===id));
+    document.getElementById('menu').classList.remove('open');
+    window.scrollTo({top:0});
+    history.replaceState(null,'','#'+id);
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('[data-go]');
+    if(t){ e.preventDefault(); go(t.dataset.go); }
+  });
+
+  /* --- бургер --- */
+  document.getElementById('burger').onclick = function(){
+    document.getElementById('menu').classList.toggle('open');
+  };
+
+  /* --- фильтры-чипы --- */
+  document.querySelectorAll('.lib-toolbar').forEach(function(bar){
+    bar.addEventListener('click', function(e){
+      if(!e.target.classList.contains('chip')) return;
+      bar.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+      e.target.classList.add('on');
+    });
+  });
+
+  /* --- список органов --- */
+  document.querySelectorAll('.lib-nav ul').forEach(function(ul){
+    ul.addEventListener('click', function(e){
+      if(e.target.tagName!=='LI') return;
+      ul.querySelectorAll('li').forEach(li=>li.classList.remove('on'));
+      e.target.classList.add('on');
+    });
+  });
+
+  /* --- модалка препарата --- */
+  var modal = document.getElementById('modal');
+  document.addEventListener('click', function(e){
+    var s = e.target.closest('.slide');
+    if(!s) return;
+    var img = s.querySelector('.img');
+    var meta = s.querySelector('.cap span').textContent.split('·');
+    document.getElementById('mTitle').textContent = s.querySelector('.cap b').textContent;
+    document.getElementById('mOrgan').textContent = (meta[0]||'').trim();
+    document.getElementById('mZoom').textContent  = (meta[1]||'').trim();
+    document.getElementById('mStain').textContent = s.querySelector('.stain').textContent;
+    document.getElementById('mImg').className = 'modal-img ' +
+      [...img.classList].filter(c=>c.startsWith('t')).join(' ');
+    modal.classList.add('on');
+  });
+  document.getElementById('mClose').onclick = ()=>modal.classList.remove('on');
+  modal.onclick = e=>{ if(e.target===modal) modal.classList.remove('on'); };
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape') modal.classList.remove('on'); });
+
+  /* --- старт --- */
+  go((location.hash||'#home').slice(1));
+</script>
+
+</body>
+</html>
