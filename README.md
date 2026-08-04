@@ -58,8 +58,17 @@ npm run dev
 
 ## API вкратце
 
+**Админка** (роль `admin`, вход по `ADMIN_EMAIL`/`ADMIN_PASSWORD` из env):
 - `POST /api/auth/login` — вход администратора, возвращает JWT
 - `GET /api/courses` / `/api/articles` / `/api/slides` — публичный список (только опубликованное)
-- `GET /api/<entity>/all` — весь список (требует токен)
-- `POST /api/<entity>`, `PUT /api/<entity>/:id`, `DELETE /api/<entity>/:id` — требуют токен
-- `POST /api/upload` — загрузка изображения в Supabase Storage (требует токен), поле формы `file`
+- `GET /api/<entity>/all` — весь список (требует admin-токен)
+- `POST /api/<entity>`, `PUT /api/<entity>/:id`, `DELETE /api/<entity>/:id` — требуют admin-токен
+- `POST /api/upload` — загрузка изображения в Supabase Storage (требует admin-токен), поле формы `file`
+
+**Личный кабинет посетителей** (роль `user`, регистрация прямо на сайте):
+- `POST /api/users/register` — регистрация `{name, email, password}` → `{token, user}`
+- `POST /api/users/login` — вход `{email, password}` → `{token, user}`
+- `GET /api/users/me` / `PUT /api/users/me` — профиль (требует user-токен)
+- `GET /api/favorites` — избранные курсы/статьи/препараты пользователя
+- `POST /api/favorites` — добавить `{entity_type: 'course'|'article'|'slide', entity_id}`
+- `DELETE /api/favorites/:entityType/:entityId` — убрать из избранного

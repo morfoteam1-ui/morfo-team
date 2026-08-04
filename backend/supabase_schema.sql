@@ -54,6 +54,30 @@ create index if not exists idx_articles_published on articles(published, sort_or
 create index if not exists idx_slides_published on slides(published, sort_order);
 create index if not exists idx_slides_category on slides(category);
 
+-- ===================== ПОЛЬЗОВАТЕЛИ (личный кабинет) =====================
+create table if not exists users (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  email text not null unique,
+  password_hash text not null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists idx_users_email on users(lower(email));
+
+-- ===================== ИЗБРАННОЕ =====================
+create table if not exists favorites (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references users(id) on delete cascade,
+  entity_type text not null check (entity_type in ('course','article','slide')),
+  entity_id uuid not null,
+  created_at timestamptz not null default now(),
+  unique (user_id, entity_type, entity_id)
+);
+
+create index if not exists idx_favorites_user on favorites(user_id);
+
 -- ===================== STORAGE =====================
 -- В Supabase Dashboard → Storage создать публичный bucket с именем "media"
 -- (для картинок статей и препаратов). Backend загружает файлы через service_role key.

@@ -8,6 +8,8 @@ const coursesRoutes = require('./src/routes/courses');
 const articlesRoutes = require('./src/routes/articles');
 const slidesRoutes = require('./src/routes/slides');
 const uploadRoutes = require('./src/routes/upload');
+const usersRoutes = require('./src/routes/users');
+const favoritesRoutes = require('./src/routes/favorites');
 
 const app = express();
 
@@ -37,6 +39,8 @@ app.use('/api/courses', coursesRoutes);
 app.use('/api/articles', articlesRoutes);
 app.use('/api/slides', slidesRoutes);
 app.use('/api/upload', uploadRoutes);
+app.use('/api/users', usersRoutes);
+app.use('/api/favorites', favoritesRoutes);
 
 app.use((req, res) => res.status(404).json({ error: 'Не найдено' }));
 

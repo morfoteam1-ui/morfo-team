@@ -1,9 +1,12 @@
 const jwt = require('jsonwebtoken');
 
-function requireAdmin(req, res, next) {
+function getToken(req) {
   const header = req.headers.authorization || '';
-  const token = header.startsWith('Bearer ') ? header.slice(7) : null;
+  return header.startsWith('Bearer ') ? header.slice(7) : null;
+}
 
+function requireAdmin(req, res, next) {
+  const token = getToken(req);
   if (!token) {
     return res.status(401).json({ error: 'Требуется авторизация' });
   }
@@ -18,4 +21,20 @@ function requireAdmin(req, res, next) {
   }
 }
 
-module.exports = { requireAdmin };
+function requireUser(req, res, next) {
+  const token = getToken(req);
+  if (!token) {
+    return res.status(401).json({ error: 'Требуется вход в аккаунт' });
+  }
+
+  try {
+    const payload = jwt.verify(token, process.env.JWT_SECRET);
+    if (payload.role !== 'user') throw new Error('not user');
+    req.user = payload;
+    next();
+  } catch (err) {
+    return res.status(401).json({ error: 'Недействительный или истёкший токен' });
+  }
+}
+
+module.exports = { requireAdmin, requireUser };
