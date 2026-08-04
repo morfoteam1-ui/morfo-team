@@ -1,0 +1,65 @@
+# Insight Medicine
+
+Сайт патоморфологического проекта: главная, курсы, статьи, гисто-библиотека (альбом препаратов), клуб — и админ-панель для наполнения контентом без правки кода.
+
+## Структура репозитория
+
+```
+index.html        — публичный сайт (статика, деплой на Netlify)
+config.js         — адрес backend API для фронтенда
+admin/index.html  — админ-панель (тоже статика, деплой на Netlify /admin)
+backend/          — REST API на Node.js/Express (деплой на Render)
+backend/supabase_schema.sql — SQL-схема для Supabase (Postgres)
+```
+
+## 1. База данных — Supabase
+
+1. Создайте проект на [supabase.com](https://supabase.com).
+2. В **SQL Editor** выполните содержимое [`backend/supabase_schema.sql`](backend/supabase_schema.sql) — создаст таблицы `courses`, `articles`, `slides`.
+3. В **Storage** создайте публичный bucket с именем `media` (для картинок статей и препаратов).
+4. В **Project Settings → API** скопируйте `Project URL` и `service_role` ключ (секретный!) — понадобятся backend'у.
+
+## 2. Backend — Render
+
+1. Задеплойте папку `backend/` как отдельный Web Service на [render.com](https://render.com) (можно через `backend/render.yaml` — Blueprint).
+2. Переменные окружения (Render → Environment):
+   - `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` — из Supabase
+   - `SUPABASE_BUCKET` = `media`
+   - `ADMIN_EMAIL`, `ADMIN_PASSWORD` — логин для входа в админку
+   - `JWT_SECRET` — длинная случайная строка (Render может сгенерировать сам)
+   - `FRONTEND_ORIGIN` — домены вашего сайта на Netlify через запятую, например
+     `https://insight-medicine.netlify.app,https://admin--insight-medicine.netlify.app`
+3. Build command: `npm install`, Start command: `npm start`.
+4. После деплоя проверьте `https://<ваш-backend>.onrender.com/health` → `{"status":"ok"}`.
+
+Локальный запуск backend:
+```bash
+cd backend
+cp .env.example .env   # заполнить значениями
+npm install
+npm run dev
+```
+
+## 3. Frontend — Netlify
+
+1. Деплойте корень репозитория как есть (статика, publish directory = `/`).
+2. В [`config.js`](config.js) укажите адрес вашего backend на Render:
+   ```js
+   window.API_BASE_URL = 'https://insight-medicine-backend.onrender.com';
+   ```
+3. Сайт работает и без backend (со статичным демо-контентом из `index.html`) — как только backend доступен, курсы/статьи/препараты подгружаются с сервера автоматически.
+
+## 4. Админ-панель
+
+Откройте `/admin/index.html` на задеплоенном сайте (или локально). При первом входе:
+1. Укажите адрес backend API.
+2. Войдите под `ADMIN_EMAIL` / `ADMIN_PASSWORD`, заданными в переменных окружения backend.
+3. Добавляйте/редактируйте/удаляйте курсы, статьи и препараты гисто-библиотеки, загружайте изображения — изменения сразу видны на публичном сайте.
+
+## API вкратце
+
+- `POST /api/auth/login` — вход администратора, возвращает JWT
+- `GET /api/courses` / `/api/articles` / `/api/slides` — публичный список (только опубликованное)
+- `GET /api/<entity>/all` — весь список (требует токен)
+- `POST /api/<entity>`, `PUT /api/<entity>/:id`, `DELETE /api/<entity>/:id` — требуют токен
+- `POST /api/upload` — загрузка изображения в Supabase Storage (требует токен), поле формы `file`

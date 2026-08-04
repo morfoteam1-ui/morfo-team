@@ -336,7 +336,7 @@
     <div class="wrap">
       <div class="sec-head"><h2>Из библиотеки</h2><a class="link" data-go="library">Все препараты →</a></div>
       <p class="sec-sub">Примеры препаратов с описанием, окраской и увеличением.</p>
-      <div class="slides">
+      <div class="slides" id="homeSlides">
         <div class="slide"><div class="img t1"><span class="stain">H&amp;E</span></div>
           <div class="cap"><b>Эндометриоидная карцинома</b><span>Матка · ×100</span></div></div>
         <div class="slide"><div class="img t2"><span class="stain">H&amp;E</span></div>
@@ -485,7 +485,7 @@
             <li>Печень</li><li>Лимфоидная ткань</li><li>ЦНС</li><li>Мягкие ткани и кость</li>
           </ul>
         </aside>
-        <div class="slides" id="slideGrid">
+        <div class="slides" id="slideGrid" data-source="library">
           <div class="slide"><div class="img t1"><span class="stain">H&amp;E</span></div>
             <div class="cap"><b>Эндометриоидная карцинома</b><span>Матка · ×100</span></div></div>
           <div class="slide"><div class="img t2"><span class="stain">H&amp;E</span></div>
@@ -560,7 +560,7 @@
   </div></div>
   <section>
     <div class="wrap">
-      <div class="courses">
+      <div class="courses" id="coursesGrid">
         <div class="course"><div class="top"></div><div class="body">
           <div class="lvl">Базовый</div><h3>Общая патология</h3>
           <p class="muted">Повреждение, воспаление, регенерация, опухолевый рост.</p>
@@ -595,7 +595,7 @@
   </div></div>
   <section>
     <div class="wrap">
-      <div class="posts">
+      <div class="posts" id="postsGrid">
         <div class="post"><div class="ph"></div><div class="body">
           <div class="tag">Гинекопатология</div>
           <h3>Дифференциальная диагностика гиперплазии эндометрия</h3>
@@ -680,6 +680,17 @@
   </div>
 </footer>
 
+<!-- ============ ARTICLE MODAL ============ -->
+<div class="modal" id="articleModal">
+  <div class="modal-box">
+    <div class="modal-top"><b id="aTitle">Статья</b><span class="x" id="aClose">✕</span></div>
+    <div class="modal-body" style="display:block">
+      <div style="margin-bottom:10px"><b id="aTag" style="text-transform:uppercase;font-size:12px;letter-spacing:.1em;color:var(--accent)"></b></div>
+      <div id="aContent" style="white-space:pre-line;color:var(--ink)"></div>
+    </div>
+  </div>
+</div>
+
 <!-- ============ MODAL ============ -->
 <div class="modal" id="modal">
   <div class="modal-box">
@@ -694,6 +705,7 @@
   </div>
 </div>
 
+<script src="config.js"></script>
 <script>
   /* --- переключение страниц --- */
   function go(id){
@@ -752,6 +764,130 @@
   document.getElementById('mClose').onclick = ()=>modal.classList.remove('on');
   modal.onclick = e=>{ if(e.target===modal) modal.classList.remove('on'); };
   document.addEventListener('keydown', e=>{ if(e.key==='Escape') modal.classList.remove('on'); });
+
+  /* --- динамический контент из API --- */
+  var TINTS = ['t1','t2','t3','t4'];
+  function tintFor(str){
+    var h = 0;
+    for (var i=0;i<(str||'').length;i++) h = (h*31 + str.charCodeAt(i)) >>> 0;
+    return TINTS[h % TINTS.length];
+  }
+  function esc(s){
+    return (s==null?'':String(s)).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  async function apiGet(path){
+    var base = window.API_BASE_URL;
+    if(!base) return null;
+    try{
+      var res = await fetch(base + path, { headers:{ 'Accept':'application/json' } });
+      if(!res.ok) return null;
+      return await res.json();
+    }catch(err){
+      console.warn('API недоступен, показан демо-контент:', path, err.message);
+      return null;
+    }
+  }
+
+  function slideCardHtml(s){
+    var imgInner = s.image_url
+      ? '<img src="'+esc(s.image_url)+'" alt="'+esc(s.title)+'" style="width:100%;height:100%;object-fit:cover">'
+      : '';
+    var cls = s.image_url ? '' : tintFor(s.title);
+    return '<div class="slide" data-id="'+esc(s.id)+'">'+
+      '<div class="img '+cls+'" style="position:relative">'+imgInner+
+        '<span class="stain">'+esc(s.stain||'')+'</span></div>'+
+      '<div class="cap"><b>'+esc(s.title)+'</b><span>'+esc(s.organ||'')+' · '+esc(s.magnification||'')+'</span></div>'+
+    '</div>';
+  }
+
+  function courseCardHtml(c){
+    return '<div class="course"><div class="top"></div><div class="body">'+
+      '<div class="lvl">'+esc(c.level)+'</div><h3>'+esc(c.title)+'</h3>'+
+      '<p class="muted">'+esc(c.description)+'</p>'+
+      '<div class="meta"><span>'+esc(c.modules_count)+' модулей</span><span>'+esc(c.hours)+' ч</span></div>'+
+    '</div></div>';
+  }
+
+  function postCardHtml(a){
+    var ph = a.image_url
+      ? '<div class="ph" style="background-image:url(\''+esc(a.image_url)+'\');background-size:cover;background-position:center"></div>'
+      : '<div class="ph"></div>';
+    return '<div class="post" data-id="'+esc(a.id)+'">'+ph+'<div class="body">'+
+      '<div class="tag">'+esc(a.tag||'')+'</div>'+
+      '<h3>'+esc(a.title)+'</h3>'+
+      '<p class="muted">'+esc(a.excerpt||'')+'</p>'+
+    '</div></div>';
+  }
+
+  var slidesById = {}, articlesById = {};
+
+  async function loadSlides(){
+    var data = await apiGet('/api/slides');
+    if(!data || !data.length) return;
+    data.forEach(function(s){ slidesById[s.id] = s; });
+    var homeGrid = document.getElementById('homeSlides');
+    if(homeGrid) homeGrid.innerHTML = data.slice(0,4).map(slideCardHtml).join('');
+    var libGrid = document.getElementById('slideGrid');
+    if(libGrid) libGrid.innerHTML = data.map(slideCardHtml).join('');
+  }
+
+  async function loadCourses(){
+    var data = await apiGet('/api/courses');
+    if(!data || !data.length) return;
+    var grid = document.getElementById('coursesGrid');
+    if(grid) grid.innerHTML = data.map(courseCardHtml).join('');
+  }
+
+  async function loadArticles(){
+    var data = await apiGet('/api/articles');
+    if(!data || !data.length) return;
+    data.forEach(function(a){ articlesById[a.id] = a; });
+    var grid = document.getElementById('postsGrid');
+    if(grid) grid.innerHTML = data.map(postCardHtml).join('');
+  }
+
+  loadSlides();
+  loadCourses();
+  loadArticles();
+
+  /* --- открытие статьи из динамического списка --- */
+  var articleModal = document.getElementById('articleModal');
+  document.addEventListener('click', function(e){
+    var p = e.target.closest('.post[data-id]');
+    if(!p) return;
+    var a = articlesById[p.dataset.id];
+    if(!a) return;
+    document.getElementById('aTitle').textContent = a.title;
+    document.getElementById('aTag').textContent = a.tag || '';
+    document.getElementById('aContent').textContent = a.content || a.excerpt || '';
+    articleModal.classList.add('on');
+  });
+  document.getElementById('aClose').onclick = ()=>articleModal.classList.remove('on');
+  articleModal.onclick = e=>{ if(e.target===articleModal) articleModal.classList.remove('on'); };
+
+  /* --- показ описания препарата из API в существующей модалке --- */
+  document.addEventListener('click', function(e){
+    var s = e.target.closest('.slide[data-id]');
+    if(!s) return;
+    var data = slidesById[s.dataset.id];
+    if(!data) return;
+    document.getElementById('mTitle').textContent = data.title;
+    document.getElementById('mOrgan').textContent = data.organ || '—';
+    document.getElementById('mStain').textContent = data.stain || '—';
+    document.getElementById('mZoom').textContent = data.magnification || '—';
+    var mImg = document.getElementById('mImg');
+    if(data.image_url){
+      mImg.className = 'modal-img';
+      mImg.style.backgroundImage = "url('"+data.image_url+"')";
+      mImg.style.backgroundSize = 'cover';
+      mImg.style.backgroundPosition = 'center';
+    } else {
+      mImg.style.backgroundImage = '';
+      mImg.className = 'modal-img ' + tintFor(data.title);
+    }
+  }, true);
 
   /* --- старт --- */
   go((location.hash||'#home').slice(1));

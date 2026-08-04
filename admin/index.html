@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insight Medicine — Админ-панель</title>
+<style>
+  :root{
+    --bg:#ffffff;--bg-alt:#f6f4f2;--ink:#1c1b1a;--ink-soft:#5f5b57;--line:#e2ddd8;
+    --accent:#8e2f52;--accent-soft:#f3e7ec;--violet:#3b3560;--radius:6px;--maxw:1100px;
+    --ok:#2f7a4d;--err:#b13b3b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",Inter,system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg-alt);line-height:1.5}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  header{background:#fff;border-bottom:1px solid var(--line);padding:16px 0}
+  header .wrap{display:flex;align-items:center;gap:14px}
+  header .mark{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 32% 32%, var(--accent) 0 38%, var(--violet) 39% 100%)}
+  header b{font-size:16px}
+  header .sp{margin-left:auto}
+  .btn{font:inherit;font-size:14px;padding:8px 14px;border-radius:var(--radius);border:1px solid var(--line);
+    background:#fff;color:var(--ink);cursor:pointer;transition:.15s}
+  .btn:hover{border-color:var(--ink-soft)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{background:#7a2745}
+  .btn.danger{color:var(--err);border-color:var(--err)}
+  .btn.danger:hover{background:#fdecec}
+  .btn.small{padding:5px 10px;font-size:13px}
+
+  #loginScreen{min-height:80vh;display:flex;align-items:center;justify-content:center}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  #loginScreen .card{width:340px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:13px;color:var(--ink-soft);margin-bottom:6px}
+  .field input,.field select,.field textarea{
+    width:100%;font:inherit;font-size:14px;padding:9px 11px;border:1px solid var(--line);
+    border-radius:var(--radius);background:#fff;color:var(--ink)}
+  .field textarea{resize:vertical;min-height:80px}
+  .msg{font-size:13.5px;margin-top:10px}
+  .msg.err{color:var(--err)}
+  .msg.ok{color:var(--ok)}
+
+  #app{display:none}
+  .tabs{display:flex;gap:6px;margin:22px 0 18px;flex-wrap:wrap}
+  .tab{padding:8px 16px;border-radius:100px;border:1px solid var(--line);background:#fff;
+    cursor:pointer;font-size:14px;color:var(--ink-soft)}
+  .tab.on{background:var(--violet);border-color:var(--violet);color:#fff}
+  .panel{display:none}
+  .panel.on{display:block}
+
+  .toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13.5px;vertical-align:top}
+  th{background:var(--bg-alt);font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft)}
+  tr:last-child td{border-bottom:0}
+  td.actions{white-space:nowrap;text-align:right}
+  .badge{font-size:11px;padding:2px 8px;border-radius:100px;background:var(--accent-soft);color:var(--accent)}
+  .badge.off{background:#eee;color:#888}
+  img.thumb{width:56px;height:40px;object-fit:cover;border-radius:4px;border:1px solid var(--line)}
+
+  .modalBg{position:fixed;inset:0;background:rgba(20,18,18,.5);display:none;place-items:center;padding:20px;z-index:50}
+  .modalBg.on{display:grid}
+  .modalBox{background:#fff;border-radius:var(--radius);max-width:560px;width:100%;max-height:90vh;overflow:auto}
+  .modalBox .mtop{display:flex;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+  .modalBox .mtop b{font-size:16px}
+  .modalBox .mtop span{margin-left:auto;cursor:pointer;font-size:20px;color:var(--ink-soft)}
+  .modalBox .mbody{padding:18px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .check{display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:14px}
+  .imgPreview{width:100%;height:140px;border:1px dashed var(--line);border-radius:var(--radius);
+    background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;
+    color:var(--ink-soft);font-size:13px;margin-bottom:10px;overflow:hidden}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="mark"></div><b>Insight Medicine · Админ-панель</b>
+    <div class="sp"></div>
+    <span id="whoami" style="font-size:13px;color:var(--ink-soft);margin-right:12px"></span>
+    <button class="btn" id="logoutBtn" style="display:none">Выйти</button>
+  </div>
+</header>
+
+<div id="loginScreen" class="wrap">
+  <div class="card">
+    <h2 style="margin-bottom:16px;font-size:20px">Вход</h2>
+    <div class="field"><label>API адрес backend</label><input id="apiUrl" placeholder="https://your-backend.onrender.com"></div>
+    <div class="field"><label>Email</label><input id="loginEmail" type="email" autocomplete="username"></div>
+    <div class="field"><label>Пароль</label><input id="loginPassword" type="password" autocomplete="current-password"></div>
+    <button class="btn primary" id="loginBtn" style="width:100%">Войти</button>
+    <div class="msg" id="loginMsg"></div>
+  </div>
+</div>
+
+<div id="app" class="wrap">
+  <div class="tabs">
+    <div class="tab on" data-tab="courses">Курсы</div>
+    <div class="tab" data-tab="articles">Статьи</div>
+    <div class="tab" data-tab="slides">Гисто-библиотека</div>
+  </div>
+
+  <div class="panel on" id="panel-courses">
+    <div class="toolbar"><h3>Курсы</h3><button class="btn primary" data-add="courses">+ Добавить курс</button></div>
+    <table><thead><tr><th>Название</th><th>Уровень</th><th>Модули/часы</th><th>Статус</th><th></th></tr></thead>
+      <tbody id="tbl-courses"></tbody></table>
+  </div>
+
+  <div class="panel" id="panel-articles">
+    <div class="toolbar"><h3>Статьи</h3><button class="btn primary" data-add="articles">+ Добавить статью</button></div>
+    <table><thead><tr><th>Фото</th><th>Заголовок</th><th>Тег</th><th>Статус</th><th></th></tr></thead>
+      <tbody id="tbl-articles"></tbody></table>
+  </div>
+
+  <div class="panel" id="panel-slides">
+    <div class="toolbar"><h3>Гисто-библиотека / Альбом</h3><button class="btn primary" data-add="slides">+ Добавить препарат</button></div>
+    <table><thead><tr><th>Фото</th><th>Название</th><th>Орган</th><th>Окраска</th><th>Статус</th><th></th></tr></thead>
+      <tbody id="tbl-slides"></tbody></table>
+  </div>
+</div>
+
+<!-- ===== Универсальная модалка редактирования ===== -->
+<div class="modalBg" id="editModal">
+  <div class="modalBox">
+    <div class="mtop"><b id="editTitle">Запись</b><span id="editClose">✕</span></div>
+    <div class="mbody" id="editBody"></div>
+  </div>
+</div>
+
+<script src="../config.js"></script>
+<script>
+(function(){
+  var API = (localStorage.getItem('im_api_url') || window.API_BASE_URL || '').replace(/\/$/,'');
+  var TOKEN = localStorage.getItem('im_token') || '';
+
+  var els = {
+    loginScreen: document.getElementById('loginScreen'),
+    app: document.getElementById('app'),
+    apiUrl: document.getElementById('apiUrl'),
+    loginEmail: document.getElementById('loginEmail'),
+    loginPassword: document.getElementById('loginPassword'),
+    loginBtn: document.getElementById('loginBtn'),
+    loginMsg: document.getElementById('loginMsg'),
+    logoutBtn: document.getElementById('logoutBtn'),
+    whoami: document.getElementById('whoami'),
+  };
+  els.apiUrl.value = API;
+
+  function setMsg(el, text, kind){
+    el.textContent = text || '';
+    el.className = 'msg ' + (kind||'');
+  }
+
+  async function api(path, opts){
+    opts = opts || {};
+    var headers = Object.assign({}, opts.headers||{});
+    if(!(opts.body instanceof FormData)){
+      headers['Content-Type'] = 'application/json';
+    }
+    if(TOKEN) headers['Authorization'] = 'Bearer ' + TOKEN;
+    var res = await fetch(API + path, Object.assign({}, opts, { headers: headers }));
+    if(res.status === 204) return null;
+    var data = null;
+    try{ data = await res.json(); }catch(e){}
+    if(!res.ok) throw new Error((data && data.error) || ('Ошибка ' + res.status));
+    return data;
+  }
+
+  els.loginBtn.onclick = async function(){
+    API = els.apiUrl.value.trim().replace(/\/$/,'');
+    if(!API){ setMsg(els.loginMsg, 'Укажите адрес backend API', 'err'); return; }
+    localStorage.setItem('im_api_url', API);
+    setMsg(els.loginMsg, 'Входим...', '');
+    try{
+      var data = await api('/api/auth/login', {
+        method: 'POST',
+        body: JSON.stringify({ email: els.loginEmail.value.trim(), password: els.loginPassword.value })
+      });
+      TOKEN = data.token;
+      localStorage.setItem('im_token', TOKEN);
+      setMsg(els.loginMsg, '', '');
+      enterApp();
+    }catch(err){
+      setMsg(els.loginMsg, err.message, 'err');
+    }
+  };
+
+  els.logoutBtn.onclick = function(){
+    localStorage.removeItem('im_token');
+    TOKEN = '';
+    els.app.style.display = 'none';
+    els.loginScreen.style.display = 'flex';
+    els.logoutBtn.style.display = 'none';
+    els.whoami.textContent = '';
+  };
+
+  function enterApp(){
+    els.loginScreen.style.display = 'none';
+    els.app.style.display = 'block';
+    els.logoutBtn.style.display = 'inline-block';
+    api('/api/auth/me').then(function(me){ els.whoami.textContent = me.email; }).catch(function(){});
+    loadAll();
+  }
+
+  /* --- вкладки --- */
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.onclick = function(){
+      document.querySelectorAll('.tab').forEach(function(x){ x.classList.remove('on'); });
+      document.querySelectorAll('.panel').forEach(function(x){ x.classList.remove('on'); });
+      t.classList.add('on');
+      document.getElementById('panel-'+t.dataset.tab).classList.add('on');
+    };
+  });
+
+  /* --- конфигурация сущностей --- */
+  var ENTITIES = {
+    courses: {
+      label: 'курс',
+      fields: [
+        { key:'title', label:'Название', type:'text', required:true },
+        { key:'level', label:'Уровень', type:'select', options:['Базовый','Продвинутый','Практикум'] },
+        { key:'category', label:'Категория', type:'text' },
+        { key:'description', label:'Описание', type:'textarea' },
+        { key:'modules_count', label:'Кол-во модулей', type:'number' },
+        { key:'hours', label:'Часы', type:'number' },
+        { key:'sort_order', label:'Порядок сортировки', type:'number' },
+      ],
+      row: function(c){
+        return '<tr><td>'+esc(c.title)+'</td><td>'+esc(c.level)+'</td>'+
+          '<td>'+esc(c.modules_count)+' / '+esc(c.hours)+'ч</td>'+
+          '<td>'+statusBadge(c.published)+'</td>'+actionsCell('courses', c.id)+'</tr>';
+      }
+    },
+    articles: {
+      label: 'статью',
+      hasImage: true,
+      fields: [
+        { key:'title', label:'Заголовок', type:'text', required:true },
+        { key:'tag', label:'Тег/рубрика', type:'text' },
+        { key:'excerpt', label:'Краткое описание', type:'textarea' },
+        { key:'content', label:'Полный текст', type:'textarea' },
+        { key:'image_url', label:'Изображение', type:'image' },
+        { key:'sort_order', label:'Порядок сортировки', type:'number' },
+      ],
+      row: function(a){
+        var thumb = a.image_url ? '<img class="thumb" src="'+esc(a.image_url)+'">' : '—';
+        return '<tr><td>'+thumb+'</td><td>'+esc(a.title)+'</td><td>'+esc(a.tag||'')+'</td>'+
+          '<td>'+statusBadge(a.published)+'</td>'+actionsCell('articles', a.id)+'</tr>';
+      }
+    },
+    slides: {
+      label: 'препарат',
+      hasImage: true,
+      fields: [
+        { key:'title', label:'Название', type:'text', required:true },
+        { key:'category', label:'Система органов', type:'text' },
+        { key:'organ', label:'Орган', type:'text' },
+        { key:'stain', label:'Окраска', type:'text' },
+        { key:'view_type', label:'Тип', type:'select', options:['Макро','Микро'] },
+        { key:'magnification', label:'Увеличение', type:'text' },
+        { key:'description', label:'Описание', type:'textarea' },
+        { key:'image_url', label:'Изображение', type:'image' },
+        { key:'sort_order', label:'Порядок сортировки', type:'number' },
+      ],
+      row: function(s){
+        var thumb = s.image_url ? '<img class="thumb" src="'+esc(s.image_url)+'">' : '—';
+        return '<tr><td>'+thumb+'</td><td>'+esc(s.title)+'</td><td>'+esc(s.organ||'')+'</td><td>'+esc(s.stain||'')+'</td>'+
+          '<td>'+statusBadge(s.published)+'</td>'+actionsCell('slides', s.id)+'</tr>';
+      }
+    }
+  };
+
+  function esc(s){
+    return (s==null?'':String(s)).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function statusBadge(published){
+    return published ? '<span class="badge">опубликовано</span>' : '<span class="badge off">черновик</span>';
+  }
+  function actionsCell(entity, id){
+    return '<td class="actions">'+
+      '<button class="btn small" data-edit="'+entity+'" data-id="'+id+'">Изменить</button> '+
+      '<button class="btn small danger" data-del="'+entity+'" data-id="'+id+'">Удалить</button></td>';
+  }
+
+  var cache = { courses:[], articles:[], slides:[] };
+
+  async function loadEntity(entity){
+    var data = await api('/api/'+entity+'/all');
+    cache[entity] = data;
+    document.getElementById('tbl-'+entity).innerHTML = data.map(ENTITIES[entity].row).join('') ||
+      '<tr><td colspan="6" style="color:var(--ink-soft)">Пока нет записей</td></tr>';
+  }
+  function loadAll(){
+    Object.keys(ENTITIES).forEach(function(e){ loadEntity(e).catch(function(err){ alert(err.message); }); });
+  }
+
+  /* --- добавление/редактирование --- */
+  var editModal = document.getElementById('editModal');
+  var editBody = document.getElementById('editBody');
+  var editTitle = document.getElementById('editTitle');
+  document.getElementById('editClose').onclick = function(){ editModal.classList.remove('on'); };
+  editModal.onclick = function(e){ if(e.target===editModal) editModal.classList.remove('on'); };
+
+  function openEdit(entity, record){
+    var cfg = ENTITIES[entity];
+    editTitle.textContent = (record ? 'Изменить ' : 'Новая запись: ') + cfg.label;
+    var html = '';
+    cfg.fields.forEach(function(f){
+      var val = record ? (record[f.key] ?? '') : '';
+      if(f.type === 'textarea'){
+        html += '<div class="field"><label>'+f.label+'</label><textarea data-field="'+f.key+'">'+esc(val)+'</textarea></div>';
+      } else if(f.type === 'select'){
+        html += '<div class="field"><label>'+f.label+'</label><select data-field="'+f.key+'">'+
+          f.options.map(function(o){ return '<option '+(o===val?'selected':'')+'>'+o+'</option>'; }).join('')+
+          '</select></div>';
+      } else if(f.type === 'image'){
+        html += '<div class="field"><label>'+f.label+'</label>'+
+          '<div class="imgPreview" id="imgPreview" style="'+(val?('background-image:url(\''+esc(val)+'\')'):'')+'">'+(val?'':'нет изображения')+'</div>'+
+          '<input type="file" accept="image/*" id="imgFile">'+
+          '<input type="hidden" data-field="'+f.key+'" value="'+esc(val)+'">'+
+          '</div>';
+      } else {
+        html += '<div class="field"><label>'+f.label+'</label><input data-field="'+f.key+'" type="'+f.type+'" value="'+esc(val)+'"></div>';
+      }
+    });
+    html += '<div class="check"><input type="checkbox" id="publishedChk" '+((!record || record.published)?'checked':'')+'> <label for="publishedChk">Опубликовано (видно на сайте)</label></div>';
+    html += '<div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn" id="cancelEdit">Отмена</button>'+
+      '<button class="btn primary" id="saveEdit">Сохранить</button></div>';
+    editBody.innerHTML = html;
+    editModal.classList.add('on');
+
+    document.getElementById('cancelEdit').onclick = function(){ editModal.classList.remove('on'); };
+
+    var imgFile = document.getElementById('imgFile');
+    if(imgFile){
+      imgFile.onchange = async function(){
+        if(!imgFile.files[0]) return;
+        var fd = new FormData();
+        fd.append('file', imgFile.files[0]);
+        try{
+          var res = await api('/api/upload', { method:'POST', body: fd });
+          var hidden = editBody.querySelector('input[type=hidden][data-field=image_url]');
+          hidden.value = res.url;
+          var preview = document.getElementById('imgPreview');
+          preview.style.backgroundImage = "url('"+res.url+"')";
+          preview.textContent = '';
+        }catch(err){ alert('Не удалось загрузить изображение: '+err.message); }
+      };
+    }
+
+    document.getElementById('saveEdit').onclick = async function(){
+      var payload = {};
+      editBody.querySelectorAll('[data-field]').forEach(function(input){
+        var key = input.dataset.field;
+        var v = input.value;
+        var fieldCfg = cfg.fields.find(function(f){ return f.key===key; });
+        payload[key] = (fieldCfg && fieldCfg.type==='number') ? Number(v||0) : v;
+      });
+      payload.published = document.getElementById('publishedChk').checked;
+      try{
+        if(record){
+          await api('/api/'+entity+'/'+record.id, { method:'PUT', body: JSON.stringify(payload) });
+        } else {
+          await api('/api/'+entity, { method:'POST', body: JSON.stringify(payload) });
+        }
+        editModal.classList.remove('on');
+        loadEntity(entity);
+      }catch(err){ alert('Ошибка сохранения: '+err.message); }
+    };
+  }
+
+  document.addEventListener('click', function(e){
+    var add = e.target.closest('[data-add]');
+    if(add){ openEdit(add.dataset.add, null); return; }
+
+    var edit = e.target.closest('[data-edit]');
+    if(edit){
+      var entity = edit.dataset.edit;
+      var rec = cache[entity].find(function(r){ return String(r.id)===edit.dataset.id; });
+      openEdit(entity, rec);
+      return;
+    }
+
+    var del = e.target.closest('[data-del]');
+    if(del){
+      if(!confirm('Удалить запись без возможности восстановления?')) return;
+      var entity2 = del.dataset.del;
+      api('/api/'+entity2+'/'+del.dataset.id, { method:'DELETE' })
+        .then(function(){ loadEntity(entity2); })
+        .catch(function(err){ alert(err.message); });
+    }
+  });
+
+  /* --- автовход, если токен уже сохранён --- */
+  if(TOKEN && API){
+    api('/api/auth/me').then(function(){ enterApp(); }).catch(function(){
+      localStorage.removeItem('im_token');
+    });
+  }
+})();
+</script>
+</body>
+</html>
