@@ -523,28 +523,85 @@
         <aside class="lib-nav">
           <div class="lh">Системы органов</div>
           <ul>
-            <li class="on">Женская половая система</li><li>Кожа</li><li>ЖКТ</li>
-            <li>Молочная железа</li><li>Лёгкие</li><li>Почки и мочевые пути</li>
-            <li>Печень</li><li>Лимфоидная ткань</li><li>ЦНС</li><li>Мягкие ткани и кость</li>
+            <li class="on" data-cat="Все">Все</li>
+            <li data-cat="Женская половая система">Женская половая система</li>
+            <li data-cat="Кожа">Кожа</li>
+            <li data-cat="ЖКТ">ЖКТ</li>
+            <li data-cat="Молочная железа">Молочная железа</li>
+            <li data-cat="Лёгкие">Лёгкие</li>
+            <li data-cat="Почки и мочевые пути">Почки и мочевые пути</li>
+            <li data-cat="Печень">Печень</li>
+            <li data-cat="Лимфоидная ткань">Лимфоидная ткань</li>
+            <li data-cat="ЦНС">ЦНС</li>
+            <li data-cat="Мягкие ткани и кость">Мягкие ткани и кость</li>
           </ul>
         </aside>
         <div class="slides" id="slideGrid" data-source="library">
-          <div class="slide"><div class="img t1"><span class="stain">H&amp;E</span></div>
+          <div class="slide" data-category="Женская половая система" data-view="Микро" data-stain="H&amp;E"><div class="img t1"><span class="stain">H&amp;E</span></div>
             <div class="cap"><b>Эндометриоидная карцинома</b><span>Матка · ×100</span></div></div>
-          <div class="slide"><div class="img t2"><span class="stain">H&amp;E</span></div>
+          <div class="slide" data-category="Женская половая система" data-view="Микро" data-stain="H&amp;E"><div class="img t2"><span class="stain">H&amp;E</span></div>
             <div class="cap"><b>Лейомиома</b><span>Матка · ×40</span></div></div>
-          <div class="slide"><div class="img t3"><span class="stain">H&amp;E</span></div>
+          <div class="slide" data-category="Женская половая система" data-view="Микро" data-stain="H&amp;E"><div class="img t3"><span class="stain">H&amp;E</span></div>
             <div class="cap"><b>Серозная цистаденома</b><span>Яичник · ×100</span></div></div>
-          <div class="slide"><div class="img t4"><span class="stain">p16</span></div>
+          <div class="slide" data-category="Женская половая система" data-view="Микро" data-stain="p16"><div class="img t4"><span class="stain">p16</span></div>
             <div class="cap"><b>CIN III</b><span>Шейка матки · ×200</span></div></div>
-          <div class="slide"><div class="img t3"><span class="stain">H&amp;E</span></div>
+          <div class="slide" data-category="Женская половая система" data-view="Микро" data-stain="H&amp;E"><div class="img t3"><span class="stain">H&amp;E</span></div>
             <div class="cap"><b>Гиперплазия эндометрия</b><span>Матка · ×100</span></div></div>
-          <div class="slide"><div class="img t1"><span class="stain">H&amp;E</span></div>
+          <div class="slide" data-category="Женская половая система" data-view="Микро" data-stain="H&amp;E"><div class="img t1"><span class="stain">H&amp;E</span></div>
             <div class="cap"><b>Зрелая тератома</b><span>Яичник · ×40</span></div></div>
-          <div class="slide"><div class="img t4"><span class="stain">H&amp;E</span></div>
+          <div class="slide" data-category="Женская половая система" data-view="Микро" data-stain="H&amp;E"><div class="img t4"><span class="stain">H&amp;E</span></div>
             <div class="cap"><b>Хронический цервицит</b><span>Шейка матки · ×100</span></div></div>
-          <div class="slide"><div class="img t2"><span class="stain">H&amp;E</span></div>
+          <div class="slide" data-category="Женская половая система" data-view="Микро" data-stain="H&amp;E"><div class="img t2"><span class="stain">H&amp;E</span></div>
             <div class="cap"><b>Пузырный занос</b><span>Плацента · ×40</span></div></div>
+
+          <div class="slide" data-category="Кожа" data-view="Микро" data-stain="H&amp;E"><div class="img t1"><span class="stain">H&amp;E</span></div>
+            <div class="cap"><b>Базальноклеточный рак</b><span>Кожа · ×100</span></div></div>
+          <div class="slide" data-category="Кожа" data-view="Микро" data-stain="H&amp;E"><div class="img t2"><span class="stain">H&amp;E</span></div>
+            <div class="cap"><b>Меланома in situ</b><span>Кожа · ×200</span></div></div>
+          <div class="slide" data-category="Кожа" data-view="Микро" data-stain="H&amp;E"><div class="img t3"><span class="stain">H&amp;E</span></div>
+            <div class="cap"><b>Псориаз (хронический дерматит)</b><span>Кожа · ×100</span></div></div>
+
+          <div class="slide" data-category="ЖКТ" data-view="Микро" data-stain="H&amp;E"><div class="img t4"><span class="stain">H&amp;E</span></div>
+            <div class="cap"><b>Аденокарцинома желудка</b><span>Желудок · ×100</span></div></div>
+          <div class="slide" data-category="ЖКТ" data-view="Микро" data-stain="PAS"><div class="img t1"><span class="stain">PAS</span></div>
+            <div class="cap"><b>Целиакия, атрофия ворсин</b><span>Тонкая кишка · ×100</span></div></div>
+          <div class="slide" data-category="ЖКТ" data-view="Микро" data-stain="H&amp;E"><div class="img t2"><span class="stain">H&amp;E</span></div>
+            <div class="cap"><b>Острый аппендицит</b><span>Аппендикс · ×40</span></div></div>
+
+          <div class="slide" data-category="Молочная железа" data-view="Микро" data-stain="H&amp;E"><div class="img t3"><span class="stain">H&amp;E</span></div>
+            <div class="cap"><b>Инвазивная карцинома неспецифического типа</b><span>Молочная железа · ×100</span></div></div>
+          <div class="slide" data-category="Молочная железа" data-view="Микро" data-stain="H&amp;E"><div class="img t4"><span class="stain">H&amp;E</span></div>
+            <div class="cap"><b>Фиброаденома</b><span>Молочная железа · ×40</span></div></div>
+
+          <div class="slide" data-category="Лёгкие" data-view="Микро" data-stain="H&amp;E"><div class="img t1"><span class="stain">H&amp;E</span></div>
+            <div class="cap"><b>Аденокарцинома лёгкого</b><span>Лёгкое · ×100</span></div></div>
+          <div class="slide" data-category="Лёгкие" data-view="Микро" data-stain="Ван Гизон"><div class="img t2"><span class="stain">Ван Гизон</span></div>
+            <div class="cap"><b>Саркоидоз, гранулёма</b><span>Лёгкое · ×100</span></div></div>
+
+          <div class="slide" data-category="Почки и мочевые пути" data-view="Микро" data-stain="H&amp;E"><div class="img t3"><span class="stain">H&amp;E</span></div>
+            <div class="cap"><b>Светлоклеточный рак почки</b><span>Почка · ×100</span></div></div>
+          <div class="slide" data-category="Почки и мочевые пути" data-view="Микро" data-stain="H&amp;E"><div class="img t4"><span class="stain">H&amp;E</span></div>
+            <div class="cap"><b>Уротелиальная карцинома</b><span>Мочевой пузырь · ×100</span></div></div>
+
+          <div class="slide" data-category="Печень" data-view="Микро" data-stain="Ван Гизон"><div class="img t1"><span class="stain">Ван Гизон</span></div>
+            <div class="cap"><b>Цирроз печени</b><span>Печень · ×40</span></div></div>
+          <div class="slide" data-category="Печень" data-view="Микро" data-stain="H&amp;E"><div class="img t2"><span class="stain">H&amp;E</span></div>
+            <div class="cap"><b>Гепатоцеллюлярная карцинома</b><span>Печень · ×100</span></div></div>
+
+          <div class="slide" data-category="Лимфоидная ткань" data-view="Микро" data-stain="H&amp;E"><div class="img t3"><span class="stain">H&amp;E</span></div>
+            <div class="cap"><b>Диффузная В-крупноклеточная лимфома</b><span>Лимфоузел · ×200</span></div></div>
+          <div class="slide" data-category="Лимфоидная ткань" data-view="Микро" data-stain="H&amp;E"><div class="img t4"><span class="stain">H&amp;E</span></div>
+            <div class="cap"><b>Реактивная гиперплазия</b><span>Лимфоузел · ×100</span></div></div>
+
+          <div class="slide" data-category="ЦНС" data-view="Микро" data-stain="H&amp;E"><div class="img t1"><span class="stain">H&amp;E</span></div>
+            <div class="cap"><b>Глиобластома</b><span>Головной мозг · ×100</span></div></div>
+          <div class="slide" data-category="ЦНС" data-view="Микро" data-stain="H&amp;E"><div class="img t2"><span class="stain">H&amp;E</span></div>
+            <div class="cap"><b>Менингиома</b><span>Оболочки мозга · ×40</span></div></div>
+
+          <div class="slide" data-category="Мягкие ткани и кость" data-view="Микро" data-stain="H&amp;E"><div class="img t3"><span class="stain">H&amp;E</span></div>
+            <div class="cap"><b>Липома</b><span>Мягкие ткани · ×40</span></div></div>
+          <div class="slide" data-category="Мягкие ткани и кость" data-view="Макро" data-stain="H&amp;E"><div class="img t4"><span class="stain">H&amp;E</span></div>
+            <div class="cap"><b>Остеосаркома</b><span>Кость · макропрепарат</span></div></div>
         </div>
       </div>
     </div>
@@ -846,21 +903,61 @@
     document.getElementById('menu').classList.toggle('open');
   };
 
-  /* --- фильтры-чипы --- */
+  /* --- фильтры гисто-библиотеки: чипы (окраска/тип) + системы органов --- */
+  var STAIN_CHIPS = ['H&E','PAS','Ван Гизон'];
+  var VIEW_CHIPS = ['Макро','Микро'];
+
+  function applyLibraryFilters(){
+    var grid = document.getElementById('slideGrid');
+    if(!grid) return;
+    var activeLi = document.querySelector('.lib-nav li.on');
+    var cat = activeLi ? activeLi.dataset.cat : 'Все';
+    var activeChip = document.querySelector('.lib-toolbar .chip.on');
+    var chip = activeChip ? activeChip.textContent.trim() : 'Все';
+    var visible = 0;
+    Array.prototype.forEach.call(grid.children, function(el){
+      if(!el.classList || !el.classList.contains('slide')) return;
+      var okCat = !cat || cat==='Все' || el.dataset.category === cat;
+      var okChip = true;
+      if(chip && chip!=='Все'){
+        if(VIEW_CHIPS.indexOf(chip)!==-1) okChip = el.dataset.view === chip;
+        else if(STAIN_CHIPS.indexOf(chip)!==-1) okChip = el.dataset.stain === chip;
+      }
+      var show = okCat && okChip;
+      el.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    var empty = grid.parentNode.querySelector('.lib-empty');
+    if(!visible){
+      if(!empty){
+        empty = document.createElement('div');
+        empty.className = 'lib-empty';
+        empty.style.cssText = 'padding:40px 0;color:var(--ink-soft);text-align:center;grid-column:1/-1';
+        empty.textContent = 'Препараты этой категории пока не добавлены.';
+        grid.appendChild(empty);
+      }
+    } else if(empty){
+      empty.remove();
+    }
+  }
+
   document.querySelectorAll('.lib-toolbar').forEach(function(bar){
     bar.addEventListener('click', function(e){
       if(!e.target.classList.contains('chip')) return;
       bar.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
       e.target.classList.add('on');
+      applyLibraryFilters();
     });
   });
 
   /* --- список органов --- */
   document.querySelectorAll('.lib-nav ul').forEach(function(ul){
     ul.addEventListener('click', function(e){
-      if(e.target.tagName!=='LI') return;
-      ul.querySelectorAll('li').forEach(li=>li.classList.remove('on'));
-      e.target.classList.add('on');
+      var li = e.target.closest('li');
+      if(!li) return;
+      ul.querySelectorAll('li').forEach(function(x){ x.classList.remove('on'); });
+      li.classList.add('on');
+      applyLibraryFilters();
     });
   });
 
@@ -918,7 +1015,7 @@
       ? '<img src="'+esc(s.image_url)+'" alt="'+esc(s.title)+'" style="width:100%;height:100%;object-fit:cover">'
       : '';
     var cls = s.image_url ? '' : tintFor(s.title);
-    return '<div class="slide" data-id="'+esc(s.id)+'">'+
+    return '<div class="slide" data-id="'+esc(s.id)+'" data-category="'+esc(s.category||'')+'" data-view="'+esc(s.view_type||'')+'" data-stain="'+esc(s.stain||'')+'">'+
       '<div class="img '+cls+'" style="position:relative">'+imgInner+starHtml('slide', s.id)+
         '<span class="stain">'+esc(s.stain||'')+'</span></div>'+
       '<div class="cap"><b>'+esc(s.title)+'</b><span>'+esc(s.organ||'')+' · '+esc(s.magnification||'')+'</span></div>'+
@@ -955,6 +1052,7 @@
     var libGrid = document.getElementById('slideGrid');
     if(libGrid) libGrid.innerHTML = data.map(slideCardHtml).join('');
     applyFavStars();
+    applyLibraryFilters();
   }
 
   async function loadCourses(){
