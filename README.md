@@ -8,6 +8,7 @@
 index.html        — публичный сайт (статика, деплой на Netlify)
 config.js         — адрес backend API для фронтенда
 admin/index.html  — админ-панель (тоже статика, деплой на Netlify /admin)
+assets/club/      — фото клуба (WebP, готовятся scripts/optimize_club_photos.py)
 backend/          — REST API на Node.js/Express (деплой на Render)
 backend/supabase_schema.sql — SQL-схема для Supabase (Postgres)
 ```
@@ -55,6 +56,18 @@ npm run dev
 1. Укажите адрес backend API.
 2. Войдите под `ADMIN_EMAIL` / `ADMIN_PASSWORD`, заданными в переменных окружения backend.
 3. Добавляйте/редактируйте/удаляйте курсы, статьи и препараты гисто-библиотеки, загружайте изображения — изменения сразу видны на публичном сайте.
+
+## 5. Фото клуба
+
+Фото занятий хранятся в `assets/club/` в WebP двух размеров: `<slug>-640.webp` (превью) и `<slug>-1600.webp` (просмотр).
+Подготовить их из исходных JPEG (уменьшение + удаление EXIF/GPS):
+
+```bash
+pip install pillow
+python scripts/optimize_club_photos.py "C:\путь\к\папке\с\фото"
+```
+
+Список фото, подписи и этапы — массив `CLUB_PHOTOS` в `index.html`. Чтобы добавить фото: положите WebP в `assets/club/`, добавьте строку в `CLUB_PHOTOS` (и в `PHOTOS` скрипта, если готовите через него).
 
 ## API вкратце
 
