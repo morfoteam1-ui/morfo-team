@@ -436,16 +436,8 @@
     <div class="wrap">
       <div class="sec-head"><h2>Из библиотеки</h2><a class="link" data-go="library">Все препараты →</a></div>
       <p class="sec-sub">Препараты под микроскопом. Нажмите на карточку, чтобы открыть фото крупно.</p>
-      <div class="slides" id="homeSlides">
-        <div class="slide"><div class="img t1"><span class="stain">H&amp;E</span></div>
-          <div class="cap"><b>Эндометриоидная карцинома</b><span>Матка · ×100</span></div></div>
-        <div class="slide"><div class="img t2"><span class="stain">H&amp;E</span></div>
-          <div class="cap"><b>Лейомиома</b><span>Матка · ×40</span></div></div>
-        <div class="slide"><div class="img t3"><span class="stain">H&amp;E</span></div>
-          <div class="cap"><b>Серозная цистаденома</b><span>Яичник · ×100</span></div></div>
-        <div class="slide"><div class="img t4"><span class="stain">p16</span></div>
-          <div class="cap"><b>CIN III</b><span>Шейка матки · ×200</span></div></div>
-      </div>
+      <!-- карточки рендерит renderLibrary() из LIB_SLIDES -->
+      <div class="slides" id="homeSlides"></div>
     </div>
   </section>
 
@@ -574,8 +566,7 @@
   <div class="pagehead"><div class="wrap">
     <div class="crumbs"><a data-go="home">Главная</a> / Гисто-библиотека</div>
     <h1>Гисто-библиотека</h1>
-    <p>Навигация по системам органов. Каждый препарат открывается в просмотрщике
-       с описанием, окраской и увеличением.</p>
+    <p>Навигация по системам органов. Нажмите на препарат, чтобы открыть его фото под микроскопом.</p>
   </div></div>
   <section>
     <div class="wrap">
@@ -606,71 +597,6 @@
           </ul>
         </aside>
         <div class="slides" id="slideGrid" data-source="library">
-          <div class="slide" data-category="Женская половая система" data-view="Микро" data-stain="H&amp;E"><div class="img t1"><span class="stain">H&amp;E</span></div>
-            <div class="cap"><b>Эндометриоидная карцинома</b><span>Матка · ×100</span></div></div>
-          <div class="slide" data-category="Женская половая система" data-view="Микро" data-stain="H&amp;E"><div class="img t2"><span class="stain">H&amp;E</span></div>
-            <div class="cap"><b>Лейомиома</b><span>Матка · ×40</span></div></div>
-          <div class="slide" data-category="Женская половая система" data-view="Микро" data-stain="H&amp;E"><div class="img t3"><span class="stain">H&amp;E</span></div>
-            <div class="cap"><b>Серозная цистаденома</b><span>Яичник · ×100</span></div></div>
-          <div class="slide" data-category="Женская половая система" data-view="Микро" data-stain="p16"><div class="img t4"><span class="stain">p16</span></div>
-            <div class="cap"><b>CIN III</b><span>Шейка матки · ×200</span></div></div>
-          <div class="slide" data-category="Женская половая система" data-view="Микро" data-stain="H&amp;E"><div class="img t3"><span class="stain">H&amp;E</span></div>
-            <div class="cap"><b>Гиперплазия эндометрия</b><span>Матка · ×100</span></div></div>
-          <div class="slide" data-category="Женская половая система" data-view="Микро" data-stain="H&amp;E"><div class="img t1"><span class="stain">H&amp;E</span></div>
-            <div class="cap"><b>Зрелая тератома</b><span>Яичник · ×40</span></div></div>
-          <div class="slide" data-category="Женская половая система" data-view="Микро" data-stain="H&amp;E"><div class="img t4"><span class="stain">H&amp;E</span></div>
-            <div class="cap"><b>Хронический цервицит</b><span>Шейка матки · ×100</span></div></div>
-          <div class="slide" data-category="Женская половая система" data-view="Микро" data-stain="H&amp;E"><div class="img t2"><span class="stain">H&amp;E</span></div>
-            <div class="cap"><b>Пузырный занос</b><span>Плацента · ×40</span></div></div>
-
-          <div class="slide" data-category="Кожа" data-view="Микро" data-stain="H&amp;E"><div class="img t1"><span class="stain">H&amp;E</span></div>
-            <div class="cap"><b>Базальноклеточный рак</b><span>Кожа · ×100</span></div></div>
-          <div class="slide" data-category="Кожа" data-view="Микро" data-stain="H&amp;E"><div class="img t2"><span class="stain">H&amp;E</span></div>
-            <div class="cap"><b>Меланома in situ</b><span>Кожа · ×200</span></div></div>
-          <div class="slide" data-category="Кожа" data-view="Микро" data-stain="H&amp;E"><div class="img t3"><span class="stain">H&amp;E</span></div>
-            <div class="cap"><b>Псориаз (хронический дерматит)</b><span>Кожа · ×100</span></div></div>
-
-          <div class="slide" data-category="ЖКТ" data-view="Микро" data-stain="H&amp;E"><div class="img t4"><span class="stain">H&amp;E</span></div>
-            <div class="cap"><b>Аденокарцинома желудка</b><span>Желудок · ×100</span></div></div>
-          <div class="slide" data-category="ЖКТ" data-view="Микро" data-stain="PAS"><div class="img t1"><span class="stain">PAS</span></div>
-            <div class="cap"><b>Целиакия, атрофия ворсин</b><span>Тонкая кишка · ×100</span></div></div>
-          <div class="slide" data-category="ЖКТ" data-view="Микро" data-stain="H&amp;E"><div class="img t2"><span class="stain">H&amp;E</span></div>
-            <div class="cap"><b>Острый аппендицит</b><span>Аппендикс · ×40</span></div></div>
-
-          <div class="slide" data-category="Молочная железа" data-view="Микро" data-stain="H&amp;E"><div class="img t3"><span class="stain">H&amp;E</span></div>
-            <div class="cap"><b>Инвазивная карцинома неспецифического типа</b><span>Молочная железа · ×100</span></div></div>
-          <div class="slide" data-category="Молочная железа" data-view="Микро" data-stain="H&amp;E"><div class="img t4"><span class="stain">H&amp;E</span></div>
-            <div class="cap"><b>Фиброаденома</b><span>Молочная железа · ×40</span></div></div>
-
-          <div class="slide" data-category="Лёгкие" data-view="Микро" data-stain="H&amp;E"><div class="img t1"><span class="stain">H&amp;E</span></div>
-            <div class="cap"><b>Аденокарцинома лёгкого</b><span>Лёгкое · ×100</span></div></div>
-          <div class="slide" data-category="Лёгкие" data-view="Микро" data-stain="Ван Гизон"><div class="img t2"><span class="stain">Ван Гизон</span></div>
-            <div class="cap"><b>Саркоидоз, гранулёма</b><span>Лёгкое · ×100</span></div></div>
-
-          <div class="slide" data-category="Почки и мочевые пути" data-view="Микро" data-stain="H&amp;E"><div class="img t3"><span class="stain">H&amp;E</span></div>
-            <div class="cap"><b>Светлоклеточный рак почки</b><span>Почка · ×100</span></div></div>
-          <div class="slide" data-category="Почки и мочевые пути" data-view="Микро" data-stain="H&amp;E"><div class="img t4"><span class="stain">H&amp;E</span></div>
-            <div class="cap"><b>Уротелиальная карцинома</b><span>Мочевой пузырь · ×100</span></div></div>
-
-          <div class="slide" data-category="Печень" data-view="Микро" data-stain="Ван Гизон"><div class="img t1"><span class="stain">Ван Гизон</span></div>
-            <div class="cap"><b>Цирроз печени</b><span>Печень · ×40</span></div></div>
-          <div class="slide" data-category="Печень" data-view="Микро" data-stain="H&amp;E"><div class="img t2"><span class="stain">H&amp;E</span></div>
-            <div class="cap"><b>Гепатоцеллюлярная карцинома</b><span>Печень · ×100</span></div></div>
-
-          <div class="slide" data-category="Лимфоидная ткань" data-view="Микро" data-stain="H&amp;E"><div class="img t3"><span class="stain">H&amp;E</span></div>
-            <div class="cap"><b>Диффузная В-крупноклеточная лимфома</b><span>Лимфоузел · ×200</span></div></div>
-          <div class="slide" data-category="Лимфоидная ткань" data-view="Микро" data-stain="H&amp;E"><div class="img t4"><span class="stain">H&amp;E</span></div>
-            <div class="cap"><b>Реактивная гиперплазия</b><span>Лимфоузел · ×100</span></div></div>
-
-          <div class="slide" data-category="ЦНС" data-view="Микро" data-stain="H&amp;E"><div class="img t1"><span class="stain">H&amp;E</span></div>
-            <div class="cap"><b>Глиобластома</b><span>Головной мозг · ×100</span></div></div>
-          <div class="slide" data-category="ЦНС" data-view="Микро" data-stain="H&amp;E"><div class="img t2"><span class="stain">H&amp;E</span></div>
-            <div class="cap"><b>Менингиома</b><span>Оболочки мозга · ×40</span></div></div>
-
-          <div class="slide" data-category="Мягкие ткани и кость" data-view="Микро" data-stain="H&amp;E"><div class="img t3"><span class="stain">H&amp;E</span></div>
-            <div class="cap"><b>Липома</b><span>Мягкие ткани · ×40</span></div></div>
-          <div class="slide" data-category="Мягкие ткани и кость" data-view="Макро" data-stain="H&amp;E"><div class="img t4"><span class="stain">H&amp;E</span></div>
-            <div class="cap"><b>Остеосаркома</b><span>Кость · макропрепарат</span></div></div>
         </div>
       </div>
     </div>
