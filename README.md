@@ -9,6 +9,7 @@ index.html        — публичный сайт (статика, деплой 
 config.js         — адрес backend API для фронтенда
 admin/index.html  — админ-панель (тоже статика, деплой на Netlify /admin)
 assets/club/      — фото клуба (WebP, готовятся scripts/optimize_club_photos.py)
+assets/library/   — фото препаратов гисто-библиотеки (WebP, scripts/optimize_library_photos.py)
 backend/          — REST API на Node.js/Express (деплой на Render)
 backend/supabase_schema.sql — SQL-схема для Supabase (Postgres)
 ```
@@ -68,6 +69,17 @@ python scripts/optimize_club_photos.py "C:\путь\к\папке\с\фото"
 ```
 
 Список фото, подписи и этапы — массив `CLUB_PHOTOS` в `index.html`. Чтобы добавить фото: положите WebP в `assets/club/`, добавьте строку в `CLUB_PHOTOS` (и в `PHOTOS` скрипта, если готовите через него).
+
+## 6. Фото препаратов гисто-библиотеки
+
+Реальные препараты (фото под микроскопом) лежат в `assets/library/` так же в двух размерах: `<slug>-640.webp` (карточка) и `<slug>-1600.webp` (просмотр).
+Исходные JPEG держите в `incoming/` (папка не попадает в git) и готовьте так:
+
+```bash
+python scripts/optimize_library_photos.py "incoming\zhezde"
+```
+
+Карточки описаны массивом `LIB_SLIDES` в `index.html`: название, раздел меню (`category` должен совпадать с `data-cat` пункта слева) и список фото — от малого увеличения к большому. Чтобы добавить препарат: подготовьте WebP, добавьте файл в `PHOTOS` скрипта и строку в `LIB_SLIDES`.
 
 ## API вкратце
 

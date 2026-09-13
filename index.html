@@ -144,6 +144,8 @@
   .slide .cap{padding:10px 12px 12px}
   .slide .cap b{display:block;font-size:13.5px;font-weight:600}
   .slide .cap span{font-size:12px;color:var(--ink-soft)}
+  .slide .img img{display:block;width:100%;height:100%;object-fit:cover;background:#1b1720}
+  .slide[data-lib]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .t1{background:radial-gradient(circle at 20% 30%,#b8637f 0 4px,transparent 5px),
       radial-gradient(circle at 62% 55%,#6b4b86 0 5px,transparent 6px),
       radial-gradient(circle at 80% 20%,#c07d95 0 3px,transparent 4px),
@@ -433,7 +435,7 @@
   <section>
     <div class="wrap">
       <div class="sec-head"><h2>Из библиотеки</h2><a class="link" data-go="library">Все препараты →</a></div>
-      <p class="sec-sub">Примеры препаратов с описанием, окраской и увеличением.</p>
+      <p class="sec-sub">Препараты под микроскопом. Нажмите на карточку, чтобы открыть фото крупно.</p>
       <div class="slides" id="homeSlides">
         <div class="slide"><div class="img t1"><span class="stain">H&amp;E</span></div>
           <div class="cap"><b>Эндометриоидная карцинома</b><span>Матка · ×100</span></div></div>
@@ -589,11 +591,14 @@
           <ul>
             <li class="on" data-cat="Все">Все</li>
             <li data-cat="Женская половая система">Женская половая система</li>
+            <li data-cat="Мужская половая система">Мужская половая система</li>
             <li data-cat="Кожа">Кожа</li>
             <li data-cat="ЖКТ">ЖКТ</li>
             <li data-cat="Молочная железа">Молочная железа</li>
             <li data-cat="Лёгкие">Лёгкие</li>
+            <li data-cat="Сердечно-сосудистая система">Сердечно-сосудистая система</li>
             <li data-cat="Почки и мочевые пути">Почки и мочевые пути</li>
+            <li data-cat="Эндокринная система">Эндокринная система</li>
             <li data-cat="Печень">Печень</li>
             <li data-cat="Лимфоидная ткань">Лимфоидная ткань</li>
             <li data-cat="ЦНС">ЦНС</li>
@@ -956,7 +961,7 @@
 </div>
 
 <!-- ============ ПРОСМОТР ФОТО КЛУБА ============ -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Фото клуба">
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фото">
   <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Закрыть">✕</button>
   <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Предыдущее фото">‹</button>
   <figure class="lb-fig">
@@ -1053,7 +1058,7 @@
   var modal = document.getElementById('modal');
   document.addEventListener('click', function(e){
     var s = e.target.closest('.slide');
-    if(!s) return;
+    if(!s || s.dataset.lib) return; // у реальных препаратов свой просмотр фото
     var img = s.querySelector('.img');
     var meta = s.querySelector('.cap span').textContent.split('·');
     document.getElementById('mTitle').textContent = s.querySelector('.cap b').textContent;
@@ -1102,27 +1107,78 @@
     }).join('');
   }
 
-  var lightbox = document.getElementById('lightbox');
-  var lbIndex = 0, lbReturnFocus = null, lbTouchX = null;
+  /* --- препараты гисто-библиотеки с реальными фото (крыса, H&E) --- */
+  // category совпадает с data-cat пункта меню; photos — от малого увеличения к большому
+  var LIB_SLIDES = [
+    { id:'kidney',           title:'Почка',                      category:'Почки и мочевые пути',        photos:['kidney-1','kidney-2','kidney-3','kidney-4','kidney-5'] },
+    { id:'cerebellum',       title:'Мозжечок',                   category:'ЦНС',                         photos:['cerebellum-1','cerebellum-2'] },
+    { id:'testis',           title:'Семенник',                   category:'Мужская половая система',     photos:['testis-1'] },
+    { id:'skin',             title:'Кожа',                       category:'Кожа',                        photos:['skin-1','skin-2'] },
+    { id:'lung',             title:'Лёгкое',                     category:'Лёгкие',                      photos:['lung-1','lung-2'] },
+    { id:'brain',            title:'Головной мозг',              category:'ЦНС',                         photos:['brain-1'] },
+    { id:'stomach-fundus',   title:'Дно желудка',                category:'ЖКТ',                         photos:['stomach-fundus-1','stomach-fundus-2'] },
+    { id:'gastroesophageal', title:'Переход пищевода в желудок', category:'ЖКТ',                         photos:['gastroesophageal-1'] },
+    { id:'pancreas',         title:'Поджелудочная железа',       category:'ЖКТ',                         photos:['pancreas-1','pancreas-2'] },
+    { id:'myocardium',       title:'Сердечная мышца',            category:'Сердечно-сосудистая система', photos:['myocardium-1'] },
+    { id:'skeletal-muscle',  title:'Скелетная мышца',            category:'Мягкие ткани и кость',        photos:['skeletal-muscle-1'] },
+    { id:'tail',             title:'Хвост',                      category:'Мягкие ткани и кость',        photos:['tail-1'] },
+    { id:'prostate',         title:'Предстательная железа',      category:'Мужская половая система',     photos:['prostate-1'] },
+    { id:'adrenal',          title:'Надпочечник',                category:'Эндокринная система',         photos:['adrenal-1','adrenal-2'] }
+  ];
+  var LIB_DIR = 'assets/library/';
+  var libById = {};
+  LIB_SLIDES.forEach(function(s){ libById[s.id] = s; });
 
-  function showClubPhoto(i){
-    var n = CLUB_PHOTOS.length;
+  function libCardHtml(s){
+    return '<div class="slide" data-lib="'+s.id+'" data-category="'+esc(s.category)+'" data-view="Микро" data-stain="H&amp;E"'+
+        ' role="button" tabindex="0" aria-label="Открыть фото препарата: '+esc(s.title)+'">'+
+      '<div class="img"><img src="'+LIB_DIR+s.photos[0]+'-480.webp" width="480" height="640" loading="lazy" decoding="async" alt="'+esc(s.title)+'">'+
+        '<span class="stain">H&amp;E</span></div>'+
+      '<div class="cap"><b>'+esc(s.title)+'</b><span>Крыса · '+s.photos.length+' фото</span></div>'+
+    '</div>';
+  }
+
+  function renderLibrary(){
+    var home = document.getElementById('homeSlides');
+    if(home) home.innerHTML = LIB_SLIDES.slice(0,4).map(libCardHtml).join('');
+    var grid = document.getElementById('slideGrid');
+    if(grid) grid.insertAdjacentHTML('afterbegin', LIB_SLIDES.map(libCardHtml).join(''));
+    applyLibraryFilters();
+  }
+
+  function slidePhotos(s){
+    return s.photos.map(function(slug){
+      return { src: LIB_DIR+slug+'-1600.webp', stage: 'Крыса · H&E', caption: s.title };
+    });
+  }
+
+  /* --- просмотрщик фото (клуб и препараты) --- */
+  var lightbox = document.getElementById('lightbox');
+  var lbList = [], lbIndex = 0, lbReturnFocus = null, lbTouchX = null;
+  var clubPhotos = CLUB_PHOTOS.map(function(p){
+    return { src: CLUB_DIR+p.slug+'-1600.webp', stage: p.stage, caption: p.caption };
+  });
+
+  function showPhoto(i){
+    var n = lbList.length;
     lbIndex = (i % n + n) % n;
-    var p = CLUB_PHOTOS[lbIndex];
+    var p = lbList[lbIndex];
     var img = document.getElementById('lbImg');
-    img.src = CLUB_DIR+p.slug+'-1600.webp';
+    img.src = p.src;
     img.alt = p.caption;
     document.getElementById('lbStage').textContent = p.stage;
     document.getElementById('lbCaption').textContent = p.caption;
-    document.getElementById('lbCount').textContent = (lbIndex+1)+' / '+n;
-    // подгружаем соседние фото, чтобы листание было мгновенным
-    [lbIndex+1, lbIndex-1].forEach(function(j){
-      new Image().src = CLUB_DIR+CLUB_PHOTOS[(j+n)%n].slug+'-1600.webp';
+    document.getElementById('lbCount').textContent = n > 1 ? (lbIndex+1)+' / '+n : '';
+    ['lbPrev','lbNext'].forEach(function(id){
+      document.getElementById(id).style.visibility = n > 1 ? '' : 'hidden';
     });
+    // подгружаем соседние фото, чтобы листание было мгновенным
+    if(n > 1) [lbIndex+1, lbIndex-1].forEach(function(j){ new Image().src = lbList[(j+n)%n].src; });
   }
-  function openLightbox(i){
+  function openLightbox(list, i){
     lbReturnFocus = document.activeElement;
-    showClubPhoto(i);
+    lbList = list;
+    showPhoto(i);
     lightbox.classList.add('on');
     document.body.style.overflow = 'hidden';
     document.getElementById('lbClose').focus();
@@ -1136,29 +1192,39 @@
 
   document.addEventListener('click', function(e){
     var t = e.target.closest('[data-photo]');
-    if(t) openLightbox(+t.dataset.photo);
+    if(t) return openLightbox(clubPhotos, +t.dataset.photo);
+    var s = e.target.closest('.slide[data-lib]');
+    if(s) openLightbox(slidePhotos(libById[s.dataset.lib]), 0);
+  });
+  document.addEventListener('keydown', function(e){
+    var s = e.target.closest && e.target.closest('.slide[data-lib]');
+    if(s && (e.key==='Enter' || e.key===' ')){
+      e.preventDefault();
+      openLightbox(slidePhotos(libById[s.dataset.lib]), 0);
+    }
   });
   document.getElementById('lbClose').onclick = closeLightbox;
-  document.getElementById('lbPrev').onclick = function(){ showClubPhoto(lbIndex-1); };
-  document.getElementById('lbNext').onclick = function(){ showClubPhoto(lbIndex+1); };
+  document.getElementById('lbPrev').onclick = function(){ showPhoto(lbIndex-1); };
+  document.getElementById('lbNext').onclick = function(){ showPhoto(lbIndex+1); };
   lightbox.addEventListener('click', function(e){
     if(e.target===lightbox || e.target.classList.contains('lb-fig')) closeLightbox();
   });
   document.addEventListener('keydown', function(e){
     if(!lightbox.classList.contains('on')) return;
     if(e.key==='Escape') closeLightbox();
-    else if(e.key==='ArrowRight') showClubPhoto(lbIndex+1);
-    else if(e.key==='ArrowLeft') showClubPhoto(lbIndex-1);
+    else if(e.key==='ArrowRight') showPhoto(lbIndex+1);
+    else if(e.key==='ArrowLeft') showPhoto(lbIndex-1);
   });
   lightbox.addEventListener('touchstart', function(e){ lbTouchX = e.touches[0].clientX; }, {passive:true});
   lightbox.addEventListener('touchend', function(e){
     if(lbTouchX===null) return;
     var dx = e.changedTouches[0].clientX - lbTouchX;
     lbTouchX = null;
-    if(Math.abs(dx) > 50) showClubPhoto(lbIndex + (dx < 0 ? 1 : -1));
+    if(Math.abs(dx) > 50) showPhoto(lbIndex + (dx < 0 ? 1 : -1));
   });
 
   renderClubGallery();
+  renderLibrary();
 
   /* --- динамический контент из API --- */
   var TINTS = ['t1','t2','t3','t4'];
@@ -1227,10 +1293,9 @@
     var data = await apiGet('/api/slides');
     if(!data || !data.length) return;
     data.forEach(function(s){ slidesById[s.id] = s; });
-    var homeGrid = document.getElementById('homeSlides');
-    if(homeGrid) homeGrid.innerHTML = data.slice(0,4).map(slideCardHtml).join('');
+    // реальные препараты остаются первыми, данные API идут после них; главная показывает реальные
     var libGrid = document.getElementById('slideGrid');
-    if(libGrid) libGrid.innerHTML = data.map(slideCardHtml).join('');
+    if(libGrid) libGrid.innerHTML = LIB_SLIDES.map(libCardHtml).join('') + data.map(slideCardHtml).join('');
     applyFavStars();
     applyLibraryFilters();
   }
