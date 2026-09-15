@@ -1033,7 +1033,7 @@
     }).join('');
   }
 
-  /* --- препараты гисто-библиотеки с реальными фото (крыса, H&E) --- */
+  /* --- препараты гисто-библиотеки с реальными фото (H&E) --- */
   // category совпадает с data-cat пункта меню; photos — от малого увеличения к большому
   var LIB_SLIDES = [
     { id:'kidney',           title:'Почка',                      category:'Почки и мочевые пути',        photos:['kidney-1','kidney-2','kidney-3','kidney-4','kidney-5'] },
@@ -1060,7 +1060,7 @@
         ' role="button" tabindex="0" aria-label="Открыть фото препарата: '+esc(s.title)+'">'+
       '<div class="img"><img src="'+LIB_DIR+s.photos[0]+'-480.webp" width="480" height="640" loading="lazy" decoding="async" alt="'+esc(s.title)+'">'+
         '<span class="stain">H&amp;E</span></div>'+
-      '<div class="cap"><b>'+esc(s.title)+'</b><span>Крыса · '+s.photos.length+' фото</span></div>'+
+      '<div class="cap"><b>'+esc(s.title)+'</b><span>'+s.photos.length+' фото</span></div>'+
     '</div>';
   }
 
@@ -1074,7 +1074,7 @@
 
   function slidePhotos(s){
     return s.photos.map(function(slug){
-      return { src: LIB_DIR+slug+'-1600.webp', stage: 'Крыса · H&E', caption: s.title };
+      return { src: LIB_DIR+slug+'-1600.webp', stage: 'H&E', caption: s.title };
     });
   }
 
