@@ -3,8 +3,12 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const supabase = require('../config/supabase');
 const { requireUser } = require('../middleware/auth');
+const rateLimit = require('../middleware/rateLimit');
 
 const router = express.Router();
+
+// Не больше 20 попыток входа или регистрации за 15 минут с одного адреса
+const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 20 });
 
 function publicUser(row) {
   return { id: row.id, name: row.name, email: row.email };
@@ -16,7 +20,7 @@ function signUserToken(row) {
   });
 }
 
-router.post('/register', async (req, res) => {
+router.post('/register', authLimiter, async (req, res) => {
   const { name, email, password } = req.body || {};
 
   if (!name || !name.trim()) return res.status(400).json({ error: 'Укажите имя' });
@@ -41,7 +45,7 @@ router.post('/register', async (req, res) => {
   res.status(201).json({ token: signUserToken(data), user: publicUser(data) });
 });
 
-router.post('/login', async (req, res) => {
+router.post('/login', authLimiter, async (req, res) => {
   const { email, password } = req.body || {};
   if (!email || !password) return res.status(400).json({ error: 'Укажите email и пароль' });
 

@@ -1,13 +1,22 @@
 const express = require('express');
+const crypto = require('crypto');
 const jwt = require('jsonwebtoken');
-const bcrypt = require('bcryptjs');
+const rateLimit = require('../middleware/rateLimit');
 
 const router = express.Router();
 
-// Пароль администратора хранится в .env как обычная строка (ADMIN_PASSWORD).
-// Сравнение делаем через bcrypt после хэширования "на лету", чтобы не хранить
-// пароль в открытом виде дольше, чем необходимо для сравнения запросов.
-router.post('/login', async (req, res) => {
+// Сравнение строк за постоянное время, чтобы по скорости ответа нельзя было угадывать пароль
+function safeEqual(a, b) {
+  const ha = crypto.createHash('sha256').update(String(a)).digest();
+  const hb = crypto.createHash('sha256').update(String(b)).digest();
+  return crypto.timingSafeEqual(ha, hb);
+}
+
+// Не больше 10 попыток входа в админку за 15 минут с одного адреса
+const loginLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 10 });
+
+// Пароль администратора хранится в переменной окружения ADMIN_PASSWORD.
+router.post('/login', loginLimiter, async (req, res) => {
   const { email, password } = req.body || {};
 
   if (!email || !password) {
@@ -21,8 +30,8 @@ router.post('/login', async (req, res) => {
     return res.status(500).json({ error: 'Администратор не настроен на сервере' });
   }
 
-  const emailMatches = email.trim().toLowerCase() === adminEmail.trim().toLowerCase();
-  const passwordMatches = password === adminPassword;
+  const emailMatches = String(email).trim().toLowerCase() === adminEmail.trim().toLowerCase();
+  const passwordMatches = safeEqual(password, adminPassword);
 
   if (!emailMatches || !passwordMatches) {
     return res.status(401).json({ error: 'Неверный email или пароль' });

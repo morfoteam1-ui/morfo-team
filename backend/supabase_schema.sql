@@ -81,3 +81,14 @@ create index if not exists idx_favorites_user on favorites(user_id);
 -- ===================== STORAGE =====================
 -- В Supabase Dashboard → Storage создать публичный bucket с именем "media"
 -- (для картинок статей и препаратов). Backend загружает файлы через service_role key.
+
+-- ===================== ЗАЩИТА ДАННЫХ (RLS) =====================
+-- Backend работает с базой через ключ service_role, который обходит RLS, поэтому сайт
+-- продолжит работать как раньше. Включённый RLS без политик закрывает таблицы от прямых
+-- запросов к Supabase с публичным anon-ключом: без него любой, у кого есть адрес проекта
+-- и anon-ключ, может прочитать таблицу users (email и хэши паролей) и изменить контент.
+alter table courses   enable row level security;
+alter table articles  enable row level security;
+alter table slides    enable row level security;
+alter table users     enable row level security;
+alter table favorites enable row level security;
