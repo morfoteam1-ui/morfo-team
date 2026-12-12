@@ -17,7 +17,7 @@ backend/supabase_schema.sql — SQL-схема для Supabase (Postgres)
 ## 1. База данных — Supabase
 
 1. Создайте проект на [supabase.com](https://supabase.com).
-2. В **SQL Editor** выполните содержимое [`backend/supabase_schema.sql`](backend/supabase_schema.sql) — создаст таблицы `courses`, `articles`, `slides`.
+2. В **SQL Editor** выполните содержимое [`backend/supabase_schema.sql`](backend/supabase_schema.sql) — создаст таблицы `courses`, `articles`, `slides`, `users`, `favorites` и включит для них RLS (защиту от прямого доступа с публичным ключом). Если база уже создана раньше, выполните только блок «ЗАЩИТА ДАННЫХ (RLS)» в конце файла.
 3. В **Storage** создайте публичный bucket с именем `media` (для картинок статей и препаратов).
 4. В **Project Settings → API** скопируйте `Project URL` и `service_role` ключ (секретный!) — понадобятся backend'у.
 
@@ -45,10 +45,11 @@ npm run dev
 ## 3. Frontend — Netlify
 
 1. Деплойте корень репозитория как есть (статика, publish directory = `/`).
-2. В [`config.js`](config.js) укажите адрес вашего backend на Render:
+2. В [`config.js`](config.js) впишите адрес вашего backend на Render в `PRODUCTION_API`:
    ```js
-   window.API_BASE_URL = 'https://insight-medicine-backend.onrender.com';
+   var PRODUCTION_API = 'https://insight-medicine-backend.onrender.com';
    ```
+   Пока он пустой, опубликованный сайт показывает встроенный контент и скрывает вход и регистрацию; на localhost используется `http://localhost:4000`.
 3. Сайт работает и без backend (со статичным демо-контентом из `index.html`) — как только backend доступен, курсы/статьи/препараты подгружаются с сервера автоматически.
 
 ## 4. Админ-панель

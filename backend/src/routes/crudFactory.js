@@ -6,7 +6,7 @@ const { requireAdmin } = require('../middleware/auth');
  * Создаёт стандартный набор REST-роутов для таблицы Supabase:
  *   GET    /            — публичный список (только published, с фильтрами)
  *   GET    /all         — admin: весь список, включая неопубликованное
- *   GET    /:id         — публичная карточка
+ *   GET    /:id         — публичная карточка (только опубликованная)
  *   POST   /            — admin: создать
  *   PUT    /:id         — admin: обновить
  *   DELETE /:id         — admin: удалить
@@ -35,7 +35,12 @@ function createCrudRouter(table, { filterFields = [] } = {}) {
   });
 
   router.get('/:id', async (req, res) => {
-    const { data, error } = await supabase.from(table).select('*').eq('id', req.params.id).single();
+    const { data, error } = await supabase
+      .from(table)
+      .select('*')
+      .eq('id', req.params.id)
+      .eq('published', true)
+      .single();
     if (error) return res.status(404).json({ error: 'Не найдено' });
     res.json(data);
   });

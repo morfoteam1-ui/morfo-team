@@ -13,6 +13,9 @@ const favoritesRoutes = require('./src/routes/favorites');
 
 const app = express();
 
+// Render стоит перед приложением как прокси: берём реальный IP посетителя из X-Forwarded-For
+app.set('trust proxy', 1);
+
 const allowedOrigins = (process.env.FRONTEND_ORIGIN || '')
   .split(',')
   .map((s) => s.trim())
