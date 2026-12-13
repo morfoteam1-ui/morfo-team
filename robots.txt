@@ -1,2 +1,4 @@
 User-agent: *
 Disallow: /admin/
+
+Sitemap: https://morfoteam1-ui.github.io/morfo-team/sitemap.xml
