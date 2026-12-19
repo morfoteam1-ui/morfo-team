@@ -22,9 +22,13 @@
 {"@context":"https://schema.org","@type":"EducationalOrganization","name":"Insight Medicine",
  "alternateName":"Insight Pathology","url":"https://morfoteam1-ui.github.io/morfo-team/",
  "description":"Практическая патоморфология для врачей и студентов: гисто-библиотека препаратов, курсы, статьи и клуб с разбором случаев.",
+ "logo":"https://morfoteam1-ui.github.io/morfo-team/assets/icons/icon-512.png",
  "sameAs":["https://www.instagram.com/insight.medicine/"]}
 </script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%233b3560'/%3E%3Ccircle cx='12' cy='12' r='7' fill='%238e2f52'/%3E%3C/svg%3E">
+<link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
   :root{
     --bg:#ffffff;
@@ -184,7 +188,7 @@
   .slide .cap b{display:block;font-size:13.5px;font-weight:600}
   .slide .cap span{font-size:12px;color:var(--ink-soft)}
   .slide .img img{display:block;width:100%;height:100%;object-fit:cover;background:#1b1720}
-  .slide[data-lib]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .slide:focus-visible,.post:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .t1{background:radial-gradient(circle at 20% 30%,#b8637f 0 4px,transparent 5px),
       radial-gradient(circle at 62% 55%,#6b4b86 0 5px,transparent 6px),
       radial-gradient(circle at 80% 20%,#c07d95 0 3px,transparent 4px),
@@ -198,6 +202,12 @@
   .t4{background:radial-gradient(circle at 65% 65%,#8f3f63 0 5px,transparent 6px),
       radial-gradient(circle at 30% 25%,#6a4a88 0 4px,transparent 5px),
       linear-gradient(200deg,#eed2dc,#c8a2bd)}
+
+  .lib-search{margin-bottom:16px;max-width:420px}
+  .lib-search input{width:100%;font:inherit;font-size:14.5px;padding:10px 12px;border:1px solid var(--line);
+    border-radius:var(--radius);background:#fff;color:var(--ink)}
+  .lib-search input:focus{outline:none;border-color:var(--accent)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
   /* Курсы */
   .courses{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -377,6 +387,7 @@
     .about,.club,.lib-layout,.cabinet-grid{grid-template-columns:1fr}
     .cards,.posts,.courses{grid-template-columns:1fr}
     .slides,.team{grid-template-columns:repeat(2,1fr)}
+    .lib-search{max-width:none}
     .lib-nav{position:static;border:0;background:none;overflow:visible}
     .lib-nav .lh{display:none}
     .lib-nav ul{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
@@ -410,7 +421,7 @@
     .lightbox{padding:60px 10px 84px}
     .lb-fig img{max-height:calc(100vh - 230px);max-height:calc(100dvh - 230px)}
     .lb-prev,.lb-next{top:auto;bottom:18px;transform:none}
-    .field input,.field select,.field textarea{font-size:16px}
+    .field input,.field select,.field textarea,.lib-search input{font-size:16px}
     .hero{padding:40px 0 36px}
     .hero h1{font-size:28px}
     .hero-photo img{aspect-ratio:16/10}
@@ -657,6 +668,10 @@
   </div></div>
   <section>
     <div class="wrap">
+      <div class="lib-search">
+        <label for="libSearch" class="sr">Поиск препарата</label>
+        <input type="search" id="libSearch" placeholder="Поиск препарата: почка, кожа, мозжечок…" autocomplete="off">
+      </div>
       <div class="lib-toolbar" role="group" aria-label="Фильтр по типу и окраске">
         <button type="button" class="chip on" aria-pressed="true">Все</button>
         <button type="button" class="chip" aria-pressed="false">Макро</button>
@@ -1112,6 +1127,8 @@
     var cat = activeLi ? activeLi.dataset.cat : 'Все';
     var activeChip = document.querySelector('.lib-toolbar .chip.on');
     var chip = activeChip ? activeChip.textContent.trim() : 'Все';
+    var searchEl = document.getElementById('libSearch');
+    var q = searchEl ? searchEl.value.trim().toLowerCase().replace(/ё/g,'е') : '';
     var visible = 0;
     Array.prototype.forEach.call(grid.children, function(el){
       if(!el.classList || !el.classList.contains('slide')) return;
@@ -1121,7 +1138,8 @@
         if(VIEW_CHIPS.indexOf(chip)!==-1) okChip = el.dataset.view === chip;
         else if(STAIN_CHIPS.indexOf(chip)!==-1) okChip = el.dataset.stain === chip;
       }
-      var show = okCat && okChip;
+      var okQ = !q || (el.textContent + ' ' + (el.dataset.category||'')).toLowerCase().replace(/ё/g,'е').indexOf(q) !== -1;
+      var show = okCat && okChip && okQ;
       el.style.display = show ? '' : 'none';
       if(show) visible++;
     });
@@ -1131,9 +1149,10 @@
         empty = document.createElement('div');
         empty.className = 'lib-empty';
         empty.style.cssText = 'padding:40px 0;color:var(--ink-soft);text-align:center;grid-column:1/-1';
-        empty.textContent = 'Препараты этой категории пока не добавлены.';
         grid.appendChild(empty);
       }
+      empty.textContent = q ? 'Ничего не нашлось. Попробуйте другое слово или выберите систему органов.'
+                            : 'Препараты этой категории пока не добавлены.';
     } else if(empty){
       empty.remove();
     }
@@ -1152,6 +1171,9 @@
       if(c) pick(bar.querySelectorAll('.chip'), c);
     });
   });
+
+  var libSearch = document.getElementById('libSearch');
+  if(libSearch) libSearch.addEventListener('input', applyLibraryFilters);
 
   /* --- список органов --- */
   document.querySelectorAll('.lib-nav ul').forEach(function(ul){
@@ -1192,6 +1214,36 @@
     if(bar) bar.hidden = bar.querySelectorAll('.chip:not([hidden])').length < 2;
   }
 
+  /* --- окна (препарат, статья): фокус внутри окна, возврат фокуса, без прокрутки фона --- */
+  var dialogReturn = null;
+  function openDialog(el){
+    if(!el.classList.contains('on')) dialogReturn = document.activeElement;
+    el.classList.add('on');
+    document.body.style.overflow = 'hidden';
+    var btn = el.querySelector('button');
+    if(btn) btn.focus();
+  }
+  function closeDialog(el){
+    if(!el.classList.contains('on')) return;
+    el.classList.remove('on');
+    document.body.style.overflow = '';
+    if(dialogReturn && dialogReturn.focus) dialogReturn.focus();
+    dialogReturn = null;
+  }
+  // Tab не уходит из открытого окна на страницу под ним
+  document.addEventListener('keydown', function(e){
+    if(e.key!=='Tab') return;
+    var dlg = document.querySelector('.modal.on, .lightbox.on');
+    if(!dlg) return;
+    var f = Array.prototype.filter.call(dlg.querySelectorAll('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])'),
+      function(x){ return !x.disabled && x.style.visibility!=='hidden'; });
+    if(!f.length) return;
+    var first = f[0], last = f[f.length-1];
+    if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+    else if(!dlg.contains(document.activeElement)){ e.preventDefault(); first.focus(); }
+  });
+
   /* --- модалка препарата --- */
   var modal = document.getElementById('modal');
   document.addEventListener('click', function(e){
@@ -1205,14 +1257,14 @@
     document.getElementById('mStain').textContent = s.querySelector('.stain').textContent;
     document.getElementById('mImg').className = 'modal-img ' +
       [...img.classList].filter(c=>c.startsWith('t')).join(' ');
-    modal.classList.add('on');
+    openDialog(modal);
   });
-  document.getElementById('mClose').onclick = ()=>modal.classList.remove('on');
-  modal.onclick = e=>{ if(e.target===modal) modal.classList.remove('on'); };
+  document.getElementById('mClose').onclick = ()=>closeDialog(modal);
+  modal.onclick = e=>{ if(e.target===modal) closeDialog(modal); };
   document.addEventListener('keydown', e=>{
     if(e.key!=='Escape') return;
-    modal.classList.remove('on');
-    document.getElementById('articleModal').classList.remove('on');
+    closeDialog(modal);
+    closeDialog(document.getElementById('articleModal'));
   });
 
   /* --- фото клуба: галерея и просмотрщик --- */
@@ -1274,7 +1326,9 @@
   function libCardHtml(s){
     return '<div class="slide" data-lib="'+s.id+'" data-category="'+esc(s.category)+'" data-view="Микро" data-stain="H&amp;E"'+
         ' role="button" tabindex="0" aria-label="Открыть фото препарата: '+esc(s.title)+'">'+
-      '<div class="img"><img src="'+LIB_DIR+s.photos[0]+'-480.webp" width="480" height="640" loading="lazy" decoding="async" alt="'+esc(s.title)+'">'+
+      '<div class="img"><img src="'+LIB_DIR+s.photos[0]+'-320.webp"'+
+        ' srcset="'+LIB_DIR+s.photos[0]+'-320.webp 320w, '+LIB_DIR+s.photos[0]+'-480.webp 480w"'+
+        ' sizes="(max-width:1100px) 46vw, 270px" width="480" height="640" loading="lazy" decoding="async" alt="'+esc(s.title)+'">'+
         '<span class="stain">H&amp;E</span></div>'+
       '<div class="cap"><b>'+esc(s.title)+'</b><span>'+s.photos.length+' фото</span></div>'+
     '</div>';
@@ -1405,7 +1459,7 @@
       ? '<img src="'+esc(s.image_url)+'" alt="'+esc(s.title)+'" style="width:100%;height:100%;object-fit:cover">'
       : '';
     var cls = s.image_url ? '' : tintFor(s.title);
-    return '<div class="slide" data-id="'+esc(s.id)+'" data-category="'+esc(s.category||'')+'" data-view="'+esc(s.view_type||'')+'" data-stain="'+esc(s.stain||'')+'">'+
+    return '<div class="slide" role="button" tabindex="0" aria-label="Открыть препарат: '+esc(s.title)+'" data-id="'+esc(s.id)+'" data-category="'+esc(s.category||'')+'" data-view="'+esc(s.view_type||'')+'" data-stain="'+esc(s.stain||'')+'">'+
       '<div class="img '+cls+'" style="position:relative">'+imgInner+starHtml('slide', s.id)+
         '<span class="stain">'+esc(s.stain||'')+'</span></div>'+
       '<div class="cap"><b>'+esc(s.title)+'</b><span>'+esc(s.organ||'')+' · '+esc(s.magnification||'')+'</span></div>'+
@@ -1424,7 +1478,7 @@
     var ph = a.image_url
       ? '<div class="ph" style="background-image:url(\''+esc(a.image_url)+'\');background-size:cover;background-position:center"></div>'
       : '<div class="ph"></div>';
-    return '<div class="post" data-id="'+esc(a.id)+'">'+ph+starHtml('article', a.id)+'<div class="body">'+
+    return '<div class="post" role="button" tabindex="0" aria-label="Читать статью: '+esc(a.title)+'" data-id="'+esc(a.id)+'">'+ph+starHtml('article', a.id)+'<div class="body">'+
       '<div class="tag">'+esc(a.tag||'')+'</div>'+
       '<h3>'+esc(a.title)+'</h3>'+
       '<p class="muted">'+esc(a.excerpt||'')+'</p>'+
@@ -1477,10 +1531,18 @@
     document.getElementById('aTitle').textContent = a.title;
     document.getElementById('aTag').textContent = a.tag || '';
     document.getElementById('aContent').textContent = a.content || a.excerpt || '';
-    articleModal.classList.add('on');
+    openDialog(articleModal);
   });
-  document.getElementById('aClose').onclick = ()=>articleModal.classList.remove('on');
-  articleModal.onclick = e=>{ if(e.target===articleModal) articleModal.classList.remove('on'); };
+  // карточки статей и препаратов из API открываются и с клавиатуры
+  document.addEventListener('keydown', function(e){
+    if(e.key!=='Enter' && e.key!==' ') return;
+    var c = e.target.closest && e.target.closest('.post[data-id], .slide[data-id]');
+    if(!c || e.target!==c) return;
+    e.preventDefault();
+    c.click();
+  });
+  document.getElementById('aClose').onclick = ()=>closeDialog(articleModal);
+  articleModal.onclick = e=>{ if(e.target===articleModal) closeDialog(articleModal); };
 
   /* --- показ описания препарата из API в существующей модалке --- */
   document.addEventListener('click', function(e){

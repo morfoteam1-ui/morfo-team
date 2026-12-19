@@ -1,4 +1,4 @@
-"""Готовит фото препаратов гисто-библиотеки: WebP 480px (карточка) и до 1600px (просмотр), без EXIF.
+"""Готовит фото препаратов гисто-библиотеки: WebP 320 и 480px (карточка) и до 1600px (просмотр), без EXIF.
 
 Запуск из корня репозитория:
     python scripts/optimize_library_photos.py "<папка с исходными фото>"
@@ -60,8 +60,9 @@ def main():
             continue
         with Image.open(path) as im:
             im = ImageOps.exif_transpose(im).convert('RGB')
-            # карточка в сетке ~290px шириной — 480px хватает и для экранов с плотностью 1.5
-            for suffix, kwargs, quality in (('480', {'width': 480}, 72), ('1600', {'long_side': 1600}, 78)):
+            # карточка в сетке ~220px шириной: 320px — для обычных экранов, 480px — для плотных (телефоны)
+            for suffix, kwargs, quality in (('320', {'width': 320}, 72), ('480', {'width': 480}, 72),
+                                            ('1600', {'long_side': 1600}, 78)):
                 out = fit(im, **kwargs)
                 out_path = os.path.join(OUT_DIR, f'{slug}-{suffix}.webp')
                 out.save(out_path, 'WEBP', quality=quality, method=6, exif=b'')
