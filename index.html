@@ -18,6 +18,12 @@
 <meta property="og:image:alt" content="Практическое занятие по вырезке операционного материала">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://morfoteam1-ui.github.io/morfo-team/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Insight Medicine",
+ "alternateName":"Insight Pathology","url":"https://morfoteam1-ui.github.io/morfo-team/",
+ "description":"Практическая патоморфология для врачей и студентов: гисто-библиотека препаратов, курсы, статьи и клуб с разбором случаев.",
+ "sameAs":["https://www.instagram.com/insight.medicine/"]}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%233b3560'/%3E%3Ccircle cx='12' cy='12' r='7' fill='%238e2f52'/%3E%3C/svg%3E">
 <style>
   :root{
@@ -97,6 +103,20 @@
     color:var(--ink-soft)}
   .photo .ph-title{font-size:15px;font-weight:600;color:var(--ink)}
   .photo .ph-sub{font-size:13px}
+  .hero-photo{margin-top:44px;border-radius:var(--radius);overflow:hidden;background:var(--bg-alt);
+    border:1px solid var(--line)}
+  .hero-photo img{display:block;width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;object-position:center 40%}
+
+  /* доступность: переход к содержимому, видимый фокус, меньше анимаций по желанию системы */
+  .skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--violet);color:#fff;
+    padding:10px 16px;border-radius:var(--radius);text-decoration:none;font-size:14px}
+  .skip:focus{top:12px}
+  a:focus-visible,button:focus-visible,.btn:focus-visible,.chip:focus-visible,select:focus-visible,
+  textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .page:focus{outline:none}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
 
   /* ---------- SECTIONS ---------- */
   section{padding:72px 0;border-bottom:1px solid var(--line)}
@@ -135,7 +155,7 @@
 
   /* Гисто-библиотека */
   .lib-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-  .chip{font-size:13px;padding:6px 13px;border:1px solid var(--line);border-radius:100px;
+  .chip{font:inherit;font-size:13px;padding:6px 13px;border:1px solid var(--line);border-radius:100px;
     background:#fff;color:var(--ink-soft);cursor:pointer;user-select:none;transition:.15s}
   .chip:hover{border-color:var(--ink-soft)}
   .chip.on{background:var(--violet);border-color:var(--violet);color:#fff}
@@ -144,11 +164,13 @@
   .lib-nav .lh{padding:12px 16px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
     color:var(--ink-soft);border-bottom:1px solid var(--line);background:var(--bg-alt)}
   .lib-nav ul{list-style:none}
-  .lib-nav li{padding:9px 16px;font-size:14px;border-bottom:1px solid var(--line);
-    color:var(--ink-soft);cursor:pointer;transition:.15s}
+  .lib-nav li{border-bottom:1px solid var(--line)}
   .lib-nav li:last-child{border-bottom:0}
-  .lib-nav li:hover{background:var(--bg-alt);color:var(--ink)}
-  .lib-nav li.on{color:var(--ink);font-weight:600;box-shadow:inset 3px 0 0 var(--accent);background:var(--bg-alt)}
+  .lib-nav button{display:flex;align-items:center;gap:8px;width:100%;padding:9px 16px;font:inherit;font-size:14px;
+    text-align:left;border:0;background:none;color:var(--ink-soft);cursor:pointer;transition:.15s}
+  .lib-nav button:hover{background:var(--bg-alt);color:var(--ink)}
+  .lib-nav button.on{color:var(--ink);font-weight:600;box-shadow:inset 3px 0 0 var(--accent);background:var(--bg-alt)}
+  .lib-nav button .n{margin-left:auto;font-size:12px;color:var(--ink-soft);font-weight:400}
   .slides{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
   .slide{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;
     cursor:pointer;transition:.15s}
@@ -246,6 +268,8 @@
   .post{border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden;
     cursor:pointer;transition:.15s}
   .post:hover{border-color:var(--accent)}
+  .post:not([data-id]){cursor:default}
+  .post:not([data-id]):hover{border-color:var(--line)}
   .post .ph{height:110px;background:linear-gradient(135deg,#efe9ea,#e0d5dd)}
   .post .body{padding:18px}
   .post .tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
@@ -263,10 +287,11 @@
   .fbrand .logo .mark{box-shadow:inset 0 0 0 3px #1c1b1a}
   .fbrand p{font-size:14px;color:#8d8681;max-width:38ch}
   .social{display:flex;gap:10px;margin-top:16px}
-  .social span{width:34px;height:34px;border:1px solid #3a3734;border-radius:var(--radius);
+  .social a{width:34px;height:34px;border:1px solid #3a3734;border-radius:var(--radius);margin:0;
     display:grid;place-items:center;font-size:12px;color:#cfc9c4}
+  .social a:hover{border-color:#cfc9c4}
   .fbottom{margin-top:40px;padding-top:20px;border-top:1px solid #302d2a;
-    display:flex;justify-content:space-between;font-size:13px;color:#75706b;flex-wrap:wrap;gap:10px}
+    display:flex;justify-content:space-between;font-size:13px;color:#9a948e;flex-wrap:wrap;gap:10px}
 
   /* ---------- MODAL (просмотр препарата) ---------- */
   .modal{position:fixed;inset:0;z-index:50;display:none;place-items:start center;
@@ -281,6 +306,25 @@
   .modal-img{height:380px}
   .modal-body{padding:18px 20px;display:flex;gap:28px;flex-wrap:wrap;font-size:14px;color:var(--ink-soft)}
   .modal-body div b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink)}
+
+  /* ---------- ЗАЯВКА / КОНТАКТЫ ---------- */
+  .contact-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:start}
+  .contact-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .contact-card h2{font-size:20px;margin-bottom:6px}
+  .contact-card .sub{color:var(--ink-soft);font-size:14px;margin-bottom:22px}
+  .field select,.field textarea{width:100%;font:inherit;font-size:14.5px;padding:10px 12px;
+    border:1px solid var(--line);border-radius:var(--radius);background:#fff;color:var(--ink)}
+  .field textarea{min-height:110px;resize:vertical}
+  .field select:focus,.field textarea:focus{outline:none;border-color:var(--accent)}
+  .send-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .send-row .btn{flex:1 1 180px;text-align:center;padding:11px 16px}
+  .contact-list{list-style:none;display:grid;gap:14px}
+  .contact-list li{font-size:14.5px}
+  .contact-list b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ink-soft);font-weight:600;margin-bottom:2px}
+  .contact-list a{color:var(--accent);text-decoration:none}
+  .contact-list a:hover{text-decoration:underline}
+  .hint{font-size:13px;color:var(--ink-soft);margin-top:12px}
 
   /* ---------- AUTH (форма входа/регистрации, кабинет) ---------- */
   .authwrap{max-width:420px;margin:0 auto;padding:56px 0 80px}
@@ -314,7 +358,8 @@
     border-radius:var(--radius);padding:10px 12px}
   .fav-item .kind{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
   .fav-item b{display:block;font-size:14px;font-weight:600}
-  .fav-item .rm{margin-left:auto;cursor:pointer;color:var(--ink-soft);font-size:13px}
+  .fav-item .rm{margin-left:auto;cursor:pointer;color:var(--ink-soft);font:inherit;font-size:13px;
+    background:none;border:0;padding:4px 6px}
   .fav-item .rm:hover{color:#b13b3b}
 
   .fav-star{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;
@@ -330,7 +375,16 @@
     .about,.club,.lib-layout,.cabinet-grid{grid-template-columns:1fr}
     .cards,.posts,.courses{grid-template-columns:1fr}
     .slides,.team{grid-template-columns:repeat(2,1fr)}
-    .lib-nav{position:static}
+    .lib-nav{position:static;border:0;background:none;overflow:visible}
+    .lib-nav .lh{display:none}
+    .lib-nav ul{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+    .lib-nav li{border:0;flex:none}
+    .lib-nav button{width:auto;white-space:nowrap;border:1px solid var(--line);border-radius:100px;
+      padding:6px 13px;font-size:13px;background:#fff}
+    .lib-nav button.on{box-shadow:none;background:var(--accent);border-color:var(--accent);color:#fff}
+    .lib-nav button.on .n{color:#f3e7ec}
+    .lib-layout{gap:16px}
+    .contact-grid{grid-template-columns:1fr}
     .burger{display:flex}
     .nav-auth{display:none}
     nav.links{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;
@@ -354,7 +408,12 @@
     .lightbox{padding:60px 10px 84px}
     .lb-fig img{max-height:calc(100vh - 230px);max-height:calc(100dvh - 230px)}
     .lb-prev,.lb-next{top:auto;bottom:18px;transform:none}
-    .field input{font-size:16px}
+    .field input,.field select,.field textarea{font-size:16px}
+    .hero{padding:40px 0 36px}
+    .hero h1{font-size:28px}
+    .hero-photo img{aspect-ratio:16/10}
+    section{padding:48px 0}
+    .contact-card{padding:22px 18px}
     .modal{padding:12px}
     .modal-img{height:240px}
     .authcard{padding:24px 20px}
@@ -362,6 +421,8 @@
 </style>
 </head>
 <body>
+
+<a class="skip" href="#main" id="skipLink">Перейти к содержимому</a>
 
 <header>
   <div class="wrap nav">
@@ -379,14 +440,16 @@
       <a href="#courses" data-go="courses">Курсы</a>
       <a href="#articles" data-go="articles">Статьи</a>
       <a href="#club" data-go="club">Клуб</a>
+      <a href="#contact" data-go="contact">Контакты</a>
       <div class="menu-auth" id="menuAuth"></div>
     </nav>
     <div class="nav-auth" id="navAuth"></div>
   </div>
 </header>
 
+<main id="main">
 <!-- ============ ГЛАВНАЯ ============ -->
-<div class="page active" id="page-home">
+<div class="page active" id="page-home" tabindex="-1">
   <div class="hero">
     <div class="wrap">
       <div class="eyebrow">Insight Medicine</div>
@@ -396,11 +459,16 @@
       <div class="hero-actions">
         <a href="#courses" class="btn primary" data-go="courses">Патология</a>
         <a href="#dermato" class="btn" data-go="dermato">Дерматология и косметология</a>
+        <a href="#contact" class="btn ghost" data-go="contact">Связаться с нами</a>
       </div>
-      <div class="photo">
-        <div class="ph-title">ФОТО КОМАНДЫ</div>
-        <div class="ph-sub">общий снимок, горизонтальный, ~2400×1000 px</div>
-      </div>
+      <!-- Когда будет общее фото команды (горизонтальное, ~2400×1000 px), замените src/srcset/alt ниже. -->
+      <figure class="hero-photo">
+        <img src="assets/club/grossing-class-640.webp"
+             srcset="assets/club/grossing-class-640.webp 640w, assets/club/grossing-class-1600.webp 1280w"
+             sizes="(max-width:1180px) 100vw, 1132px" width="1280" height="720"
+             fetchpriority="high" decoding="async"
+             alt="Практическое занятие клуба Insight Pathology: вырезка операционного материала">
+      </figure>
     </div>
   </div>
 
@@ -491,7 +559,7 @@
 </div>
 
 <!-- ============ О НАС ============ -->
-<div class="page" id="page-about">
+<div class="page" id="page-about" tabindex="-1">
   <div class="pagehead"><div class="wrap">
     <div class="crumbs"><a href="#home" data-go="home">Главная</a> / О нас</div>
     <h1>О нас</h1>
@@ -518,18 +586,14 @@
           <div class="fact"><b>500+</b><span>участников клуба</span></div>
         </div>
       </div>
-      <div class="team">
-        <div class="member"><div class="av">фото 1×1</div><b>Имя Фамилия</b><span>Патологоанатом, к.м.н.</span></div>
-        <div class="member"><div class="av">фото 1×1</div><b>Имя Фамилия</b><span>Дерматопатолог</span></div>
-        <div class="member"><div class="av">фото 1×1</div><b>Имя Фамилия</b><span>Гинекопатология</span></div>
-        <div class="member"><div class="av">фото 1×1</div><b>Имя Фамилия</b><span>Методист курсов</span></div>
-      </div>
+      <!-- карточки команды рендерит renderTeam() из массива TEAM в скрипте; пока он пуст, блок скрыт -->
+      <div class="team" id="teamGrid" hidden></div>
     </div>
   </section>
 </div>
 
 <!-- ============ УСЛУГИ ============ -->
-<div class="page" id="page-services">
+<div class="page" id="page-services" tabindex="-1">
   <div class="pagehead"><div class="wrap">
     <div class="crumbs"><a href="#home" data-go="home">Главная</a> / Наши услуги</div>
     <h1>Наши услуги</h1>
@@ -570,12 +634,12 @@
         <div class="card">
           <div class="ico">🧫</div><h3>Консультация по стеклу</h3>
           <p>Пересмотр препарата и второе мнение по сложному случаю.</p>
-          <a class="more">Оставить заявку →</a>
+          <a href="#contact" class="more" data-go="contact" data-topic="Консультация по стеклу">Оставить заявку →</a>
         </div>
         <div class="card">
           <div class="ico">🏥</div><h3>Обучение для лабораторий</h3>
           <p>Корпоративные программы для отделений патоморфологии и лабораторий.</p>
-          <a class="more">Запросить программу →</a>
+          <a href="#contact" class="more" data-go="contact" data-topic="Обучение для лаборатории">Запросить программу →</a>
         </div>
       </div>
     </div>
@@ -583,7 +647,7 @@
 </div>
 
 <!-- ============ БИБЛИОТЕКА ============ -->
-<div class="page" id="page-library">
+<div class="page" id="page-library" tabindex="-1">
   <div class="pagehead"><div class="wrap">
     <div class="crumbs"><a href="#home" data-go="home">Главная</a> / Гисто-библиотека</div>
     <h1>Гисто-библиотека</h1>
@@ -591,30 +655,33 @@
   </div></div>
   <section>
     <div class="wrap">
-      <div class="lib-toolbar">
-        <span class="chip on">Все</span><span class="chip">Макро</span>
-        <span class="chip">Микро</span>
-        <span class="chip">H&amp;E</span><span class="chip">PAS</span>
-        <span class="chip">Ван Гизон</span>
+      <div class="lib-toolbar" role="group" aria-label="Фильтр по типу и окраске">
+        <button type="button" class="chip on" aria-pressed="true">Все</button>
+        <button type="button" class="chip" aria-pressed="false">Макро</button>
+        <button type="button" class="chip" aria-pressed="false">Микро</button>
+        <button type="button" class="chip" aria-pressed="false">H&amp;E</button>
+        <button type="button" class="chip" aria-pressed="false">PAS</button>
+        <button type="button" class="chip" aria-pressed="false">Ван Гизон</button>
       </div>
       <div class="lib-layout">
         <aside class="lib-nav">
           <div class="lh">Системы органов</div>
-          <ul>
-            <li class="on" data-cat="Все">Все</li>
-            <li data-cat="Женская половая система">Женская половая система</li>
-            <li data-cat="Мужская половая система">Мужская половая система</li>
-            <li data-cat="Кожа">Кожа</li>
-            <li data-cat="ЖКТ">ЖКТ</li>
-            <li data-cat="Молочная железа">Молочная железа</li>
-            <li data-cat="Лёгкие">Лёгкие</li>
-            <li data-cat="Сердечно-сосудистая система">Сердечно-сосудистая система</li>
-            <li data-cat="Почки и мочевые пути">Почки и мочевые пути</li>
-            <li data-cat="Эндокринная система">Эндокринная система</li>
-            <li data-cat="Печень">Печень</li>
-            <li data-cat="Лимфоидная ткань">Лимфоидная ткань</li>
-            <li data-cat="ЦНС">ЦНС</li>
-            <li data-cat="Мягкие ткани и кость">Мягкие ткани и кость</li>
+          <!-- кнопки и счётчики дорисовывает renderLibNav() -->
+          <ul aria-label="Системы органов">
+            <li><button type="button" data-cat="Все" class="on" aria-pressed="true">Все</button></li>
+            <li><button type="button" data-cat="Женская половая система" aria-pressed="false">Женская половая система</button></li>
+            <li><button type="button" data-cat="Мужская половая система" aria-pressed="false">Мужская половая система</button></li>
+            <li><button type="button" data-cat="Кожа" aria-pressed="false">Кожа</button></li>
+            <li><button type="button" data-cat="ЖКТ" aria-pressed="false">ЖКТ</button></li>
+            <li><button type="button" data-cat="Молочная железа" aria-pressed="false">Молочная железа</button></li>
+            <li><button type="button" data-cat="Лёгкие" aria-pressed="false">Лёгкие</button></li>
+            <li><button type="button" data-cat="Сердечно-сосудистая система" aria-pressed="false">Сердечно-сосудистая система</button></li>
+            <li><button type="button" data-cat="Почки и мочевые пути" aria-pressed="false">Почки и мочевые пути</button></li>
+            <li><button type="button" data-cat="Эндокринная система" aria-pressed="false">Эндокринная система</button></li>
+            <li><button type="button" data-cat="Печень" aria-pressed="false">Печень</button></li>
+            <li><button type="button" data-cat="Лимфоидная ткань" aria-pressed="false">Лимфоидная ткань</button></li>
+            <li><button type="button" data-cat="ЦНС" aria-pressed="false">ЦНС</button></li>
+            <li><button type="button" data-cat="Мягкие ткани и кость" aria-pressed="false">Мягкие ткани и кость</button></li>
           </ul>
         </aside>
         <div class="slides" id="slideGrid" data-source="library">
@@ -625,7 +692,7 @@
 </div>
 
 <!-- ============ ДЕРМАТОЛОГИЯ И КОСМЕТОЛОГИЯ ============ -->
-<div class="page" id="page-dermato">
+<div class="page" id="page-dermato" tabindex="-1">
   <div class="pagehead"><div class="wrap">
     <div class="crumbs"><a href="#home" data-go="home">Главная</a> / Дерматология и косметология</div>
     <h1>Дерматология и косметология</h1>
@@ -644,7 +711,7 @@
           <div class="ico">💆</div><h3>Косметология</h3>
           <p>Материалы и разборы по эстетической косметологии, смежные с дерматопатологией
              случаи и наблюдения.</p>
-          <a class="more">Подробнее →</a>
+          <a href="#contact" class="more" data-go="contact" data-topic="Дерматология и косметология">Задать вопрос →</a>
         </div>
         <div class="card">
           <div class="ico">📄</div><h3>Статьи</h3>
@@ -660,7 +727,7 @@
           <div class="ico">🧪</div><h3>Научные исследования</h3>
           <p>Публикации и исследовательские проекты команды в области дерматологии
              и косметологии.</p>
-          <a class="more">Подробнее →</a>
+          <a href="#contact" class="more" data-go="contact" data-topic="Научные исследования">Связаться с командой →</a>
         </div>
       </div>
     </div>
@@ -668,7 +735,7 @@
 </div>
 
 <!-- ============ КУРСЫ ============ -->
-<div class="page" id="page-courses">
+<div class="page" id="page-courses" tabindex="-1">
   <div class="pagehead"><div class="wrap">
     <div class="crumbs"><a href="#home" data-go="home">Главная</a> / Курсы обучения</div>
     <h1>Курсы обучения</h1>
@@ -703,7 +770,7 @@
 </div>
 
 <!-- ============ СТАТЬИ ============ -->
-<div class="page" id="page-articles">
+<div class="page" id="page-articles" tabindex="-1">
   <div class="pagehead"><div class="wrap">
     <div class="crumbs"><a href="#home" data-go="home">Главная</a> / Статьи и литература</div>
     <h1>Статьи и литература</h1>
@@ -738,7 +805,7 @@
 </div>
 
 <!-- ============ КЛУБ ============ -->
-<div class="page" id="page-club">
+<div class="page" id="page-club" tabindex="-1">
   <div class="pagehead"><div class="wrap">
     <div class="crumbs"><a href="#home" data-go="home">Главная</a> / Клуб Insight Pathology</div>
     <h1>Клуб Insight Pathology</h1>
@@ -756,7 +823,7 @@
             <li>Встречи с приглашёнными экспертами</li>
             <li>Чат сообщества и обмен препаратами</li>
           </ul>
-          <span class="btn">Вступить в клуб</span>
+          <a href="#contact" class="btn" data-go="contact" data-topic="Вступление в клуб">Вступить в клуб</a>
         </div>
         <button type="button" class="club-photo" data-photo="0" aria-label="Открыть фото: практическое занятие по вырезке">
           <img src="assets/club/grossing-class-640.webp"
@@ -777,8 +844,46 @@
   </section>
 </div>
 
+<!-- ============ ЗАЯВКА / КОНТАКТЫ ============ -->
+<div class="page" id="page-contact" tabindex="-1">
+  <div class="pagehead"><div class="wrap">
+    <div class="crumbs"><a href="#home" data-go="home">Главная</a> / Контакты</div>
+    <h1>Связаться с нами</h1>
+    <p>Консультация по стеклу, обучение для лаборатории, вступление в клуб или вопрос по курсам — напишите, и мы ответим.</p>
+  </div></div>
+  <section>
+    <div class="wrap contact-grid">
+      <div class="contact-card">
+        <h2>Заявка</h2>
+        <p class="sub">Заполните поля и выберите, куда отправить: письмо или сообщение откроется уже с вашим текстом.</p>
+        <form id="contactForm" novalidate>
+          <div class="field"><label for="cTopic">Тема</label>
+            <select id="cTopic">
+              <option>Консультация по стеклу</option>
+              <option>Обучение для лаборатории</option>
+              <option>Вступление в клуб</option>
+              <option>Курсы обучения</option>
+              <option>Дерматология и косметология</option>
+              <option>Научные исследования</option>
+              <option>Другой вопрос</option>
+            </select></div>
+          <div class="field"><label for="cName">Ваше имя</label><input type="text" id="cName" required autocomplete="name"></div>
+          <div class="field"><label for="cReply">Как с вами связаться</label><input type="text" id="cReply" required autocomplete="tel" placeholder="Телефон, Telegram или email"></div>
+          <div class="field"><label for="cText">Сообщение</label><textarea id="cText" placeholder="Коротко опишите, что нужно"></textarea></div>
+          <div class="send-row" id="sendRow"></div>
+          <div class="formmsg" id="contactMsg" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+      <div class="contact-card">
+        <h2>Контакты</h2>
+        <ul class="contact-list" id="contactList"></ul>
+      </div>
+    </div>
+  </section>
+</div>
+
 <!-- ============ ВХОД ============ -->
-<div class="page" id="page-login">
+<div class="page" id="page-login" tabindex="-1">
   <div class="wrap authwrap">
     <div class="authcard">
       <h1>Вход</h1>
@@ -795,7 +900,7 @@
 </div>
 
 <!-- ============ РЕГИСТРАЦИЯ ============ -->
-<div class="page" id="page-register">
+<div class="page" id="page-register" tabindex="-1">
   <div class="wrap authwrap">
     <div class="authcard">
       <h1>Регистрация</h1>
@@ -813,7 +918,7 @@
 </div>
 
 <!-- ============ ЛИЧНЫЙ КАБИНЕТ ============ -->
-<div class="page" id="page-cabinet">
+<div class="page" id="page-cabinet" tabindex="-1">
   <div class="pagehead"><div class="wrap">
     <div class="crumbs"><a href="#home" data-go="home">Главная</a> / Личный кабинет</div>
     <h1>Личный кабинет</h1>
@@ -838,7 +943,7 @@
             <div class="formmsg" id="profileMsg"></div>
           </form>
           <div style="margin-top:18px;border-top:1px solid var(--line);padding-top:16px">
-            <span class="btn" id="cabLogout">Выйти из аккаунта</span>
+            <button type="button" class="btn js-logout" id="cabLogout">Выйти из аккаунта</button>
           </div>
         </div>
         <div class="cabinet-box">
@@ -850,6 +955,8 @@
   </section>
 </div>
 
+</main>
+
 <!-- ============ FOOTER ============ -->
 <footer>
   <div class="wrap">
@@ -857,7 +964,7 @@
       <div class="fbrand">
         <a href="#home" class="logo" data-go="home"><div class="mark"></div><div>Insight Medicine<small>Pathology</small></div></a>
         <p>Практическая патоморфология: библиотека, обучение и профессиональное сообщество.</p>
-        <div class="social"><span>IG</span><span>TG</span><span>YT</span></div>
+        <div class="social" id="footSocial"></div>
       </div>
       <div>
         <h4>Разделы</h4>
@@ -866,13 +973,12 @@
         <a href="#library" data-go="library">Гисто-библиотека</a>
         <a href="#courses" data-go="courses">Курсы обучения</a>
         <a href="#club" data-go="club">Клуб Insight Pathology</a>
+        <a href="#articles" data-go="articles">Статьи</a>
       </div>
       <div>
         <h4>Контакты</h4>
-        <a>info@insight-medicine.kz</a>
-        <a>+7 (___) ___-__-__</a>
-        <a>Instagram: @insight.medicine</a>
-        <a>г. ______, ул. ______</a>
+        <div id="footContacts"></div>
+        <a href="#contact" data-go="contact">Оставить заявку →</a>
       </div>
     </div>
     <div class="fbottom">
@@ -920,8 +1026,27 @@
 
 <script src="config.js"></script>
 <script>
+  /* ================= КОНТАКТЫ И КОМАНДА — заполните здесь =================
+     Пустая строка = пункт не показывается на сайте. Ничего больше править не нужно:
+     подвал, страница «Контакты» и кнопки отправки заявки строятся из этих данных. */
+  var CONTACTS = {
+    email:     'info@insight-medicine.kz', // почта для заявок (проверьте, что ящик рабочий)
+    phone:     '',   // телефон для звонков, например '+7 700 123 45 67'
+    whatsapp:  '',   // номер WhatsApp только цифрами с кодом страны, например '77001234567'
+    telegram:  '',   // имя в Telegram без @, например 'insight_medicine'
+    instagram: 'insight.medicine', // имя в Instagram без @
+    youtube:   '',   // полная ссылка на канал YouTube
+    address:   ''    // город и адрес, например 'г. Алматы, ул. Абая, 10'
+  };
+  // Команда для страницы «О нас». photo — путь к квадратному фото (например 'assets/team/ivanov.webp'),
+  // можно оставить пустым. Пока список пуст, блок команды на сайте скрыт.
+  var TEAM = [
+    // { name:'Имя Фамилия', role:'Патологоанатом, к.м.н.', photo:'' },
+  ];
+
   /* --- переключение страниц --- */
   var BASE_TITLE = document.title;
+  var firstGo = true;
   // opts.replace — заменить запись истории (старт, кнопка «Назад»), иначе добавить новую,
   // чтобы «Назад» в браузере и на телефоне возвращал на предыдущий раздел, а не уводил с сайта
   function go(id, opts){
@@ -931,8 +1056,11 @@
     if(!el){ id = 'home'; el = document.getElementById('page-home'); }
     document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
     el.classList.add('active');
-    document.querySelectorAll('nav.links a').forEach(a=>
-      a.classList.toggle('active', a.dataset.go===id));
+    document.querySelectorAll('nav.links a').forEach(function(a){
+      var on = a.dataset.go===id;
+      a.classList.toggle('active', on);
+      if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+    });
     document.getElementById('menu').classList.remove('open');
     document.getElementById('burger').setAttribute('aria-expanded', 'false');
     window.scrollTo({top:0});
@@ -944,13 +1072,25 @@
     var h1 = el.querySelector('h1');
     document.title = (id==='home' || !h1) ? BASE_TITLE : h1.textContent.trim()+' — Insight Medicine';
     if(id==='cabinet') renderCabinet();
+    // после перехода переводим фокус на новую страницу: экранный диктор читает её с начала,
+    // а Tab продолжает с неё, а не с кнопки меню
+    if(!firstGo) el.focus({preventScroll:true});
+    firstGo = false;
   }
   window.addEventListener('popstate', function(){
     go((location.hash||'#home').slice(1), {replace:true});
   });
   document.addEventListener('click', function(e){
     var t = e.target.closest('[data-go]');
-    if(t){ e.preventDefault(); go(t.dataset.go); }
+    if(!t) return;
+    e.preventDefault();
+    if(t.dataset.topic) setContactTopic(t.dataset.topic);
+    go(t.dataset.go);
+  });
+  document.getElementById('skipLink').addEventListener('click', function(e){
+    e.preventDefault();
+    var p = document.querySelector('.page.active');
+    if(p) p.focus();
   });
 
   /* --- бургер --- */
@@ -966,7 +1106,7 @@
   function applyLibraryFilters(){
     var grid = document.getElementById('slideGrid');
     if(!grid) return;
-    var activeLi = document.querySelector('.lib-nav li.on');
+    var activeLi = document.querySelector('.lib-nav button.on');
     var cat = activeLi ? activeLi.dataset.cat : 'Все';
     var activeChip = document.querySelector('.lib-toolbar .chip.on');
     var chip = activeChip ? activeChip.textContent.trim() : 'Все';
@@ -997,25 +1137,58 @@
     }
   }
 
+  function pick(group, btn){
+    group.forEach(function(b){ b.classList.remove('on'); b.setAttribute('aria-pressed','false'); });
+    btn.classList.add('on');
+    btn.setAttribute('aria-pressed','true');
+    applyLibraryFilters();
+  }
+
   document.querySelectorAll('.lib-toolbar').forEach(function(bar){
     bar.addEventListener('click', function(e){
-      if(!e.target.classList.contains('chip')) return;
-      bar.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
-      e.target.classList.add('on');
-      applyLibraryFilters();
+      var c = e.target.closest('.chip');
+      if(c) pick(bar.querySelectorAll('.chip'), c);
     });
   });
 
   /* --- список органов --- */
   document.querySelectorAll('.lib-nav ul').forEach(function(ul){
     ul.addEventListener('click', function(e){
-      var li = e.target.closest('li');
-      if(!li) return;
-      ul.querySelectorAll('li').forEach(function(x){ x.classList.remove('on'); });
-      li.classList.add('on');
-      applyLibraryFilters();
+      var b = e.target.closest('button[data-cat]');
+      if(b) pick(ul.querySelectorAll('button'), b);
     });
   });
+
+  // счётчики у систем органов; пустые системы и фильтры без препаратов прячем,
+  // чтобы посетитель не попадал на пустую страницу
+  function renderLibNav(){
+    var grid = document.getElementById('slideGrid');
+    if(!grid) return;
+    var cards = Array.prototype.filter.call(grid.children, function(el){ return el.classList.contains('slide'); });
+    var allCat = document.querySelector('.lib-nav button[data-cat="Все"]');
+    document.querySelectorAll('.lib-nav button[data-cat]').forEach(function(b){
+      var cat = b.dataset.cat;
+      var n = cat==='Все' ? cards.length : cards.filter(function(el){ return el.dataset.category===cat; }).length;
+      var label = b.querySelector('.n');
+      if(!label){ label = document.createElement('span'); label.className = 'n'; b.appendChild(label); }
+      label.textContent = n;
+      b.parentNode.hidden = (n===0 && cat!=='Все');
+      if(b.parentNode.hidden && b.classList.contains('on')) pick(document.querySelectorAll('.lib-nav button'), allCat);
+    });
+    var firstChip = document.querySelector('.lib-toolbar .chip');
+    document.querySelectorAll('.lib-toolbar .chip').forEach(function(c){
+      var name = c.textContent.trim();
+      if(name==='Все') return;
+      var n = cards.filter(function(el){
+        return VIEW_CHIPS.indexOf(name)!==-1 ? el.dataset.view===name : el.dataset.stain===name;
+      }).length;
+      c.hidden = n===0 || n===cards.length; // фильтр, который ничего не меняет, не показываем
+      if(c.hidden && c.classList.contains('on')) pick(document.querySelectorAll('.lib-toolbar .chip'), firstChip);
+    });
+    // если кроме «Все» ничего не осталось, панель фильтров не нужна
+    var bar = document.querySelector('.lib-toolbar');
+    if(bar) bar.hidden = bar.querySelectorAll('.chip:not([hidden])').length < 2;
+  }
 
   /* --- модалка препарата --- */
   var modal = document.getElementById('modal');
@@ -1110,6 +1283,7 @@
     if(home) home.innerHTML = LIB_SLIDES.slice(0,4).map(libCardHtml).join('');
     var grid = document.getElementById('slideGrid');
     if(grid) grid.insertAdjacentHTML('afterbegin', LIB_SLIDES.map(libCardHtml).join(''));
+    renderLibNav();
     applyLibraryFilters();
   }
 
@@ -1265,6 +1439,7 @@
     var libGrid = document.getElementById('slideGrid');
     if(libGrid) libGrid.innerHTML = LIB_SLIDES.map(libCardHtml).join('') + data.map(slideCardHtml).join('');
     applyFavStars();
+    renderLibNav();
     applyLibraryFilters();
   }
 
@@ -1460,7 +1635,7 @@
     }
     box.innerHTML = items.map(function(it){
       return '<div class="fav-item"><div><div class="kind">'+favEntityLabel(it.kind)+'</div><b>'+esc(it.title)+'</b></div>'+
-        '<span class="rm" data-fav="'+it.kind+'" data-fav-id="'+esc(it.id)+'">Убрать</span></div>';
+        '<button type="button" class="rm" data-fav="'+it.kind+'" data-fav-id="'+esc(it.id)+'">Убрать</button></div>';
     }).join('');
   }
 
@@ -1540,6 +1715,111 @@
       msg.className = 'formmsg ok'; msg.textContent = 'Сохранено';
     }catch(err){ msg.className = 'formmsg err'; msg.textContent = err.message; }
   });
+
+  /* --- контакты, команда и заявка --- */
+  function digits(s){ return String(s||'').replace(/\D/g,''); }
+  function contactItems(){
+    var c = CONTACTS, out = [];
+    if(c.phone)     out.push({ label:'Телефон', text:c.phone, href:'tel:+'+digits(c.phone) });
+    if(c.whatsapp)  out.push({ short:'WA', label:'WhatsApp', text:'+'+digits(c.whatsapp), href:'https://wa.me/'+digits(c.whatsapp) });
+    if(c.telegram)  out.push({ short:'TG', label:'Telegram', text:'@'+c.telegram.replace(/^@/,''), href:'https://t.me/'+c.telegram.replace(/^@/,'') });
+    if(c.email)     out.push({ label:'Email', text:c.email, href:'mailto:'+c.email });
+    if(c.instagram) out.push({ short:'IG', label:'Instagram', text:'@'+c.instagram.replace(/^@/,''), href:'https://www.instagram.com/'+c.instagram.replace(/^@/,'')+'/' });
+    if(c.youtube)   out.push({ short:'YT', label:'YouTube', text:'YouTube', href:c.youtube });
+    if(c.address)   out.push({ label:'Адрес', text:c.address });
+    return out;
+  }
+  function linkAttrs(it){
+    return /^https?:/.test(it.href) ? ' target="_blank" rel="noopener"' : '';
+  }
+  function renderContacts(){
+    var items = contactItems();
+    var list = document.getElementById('contactList');
+    if(list) list.innerHTML = items.map(function(it){
+      var v = it.href ? '<a href="'+esc(it.href)+'"'+linkAttrs(it)+'>'+esc(it.text)+'</a>' : esc(it.text);
+      return '<li><b>'+esc(it.label)+'</b>'+v+'</li>';
+    }).join('') || '<li>Контакты скоро появятся.</li>';
+    var foot = document.getElementById('footContacts');
+    if(foot) foot.innerHTML = items.filter(function(it){ return !it.short; }).map(function(it){
+      return it.href ? '<a href="'+esc(it.href)+'"'+linkAttrs(it)+'>'+esc(it.text)+'</a>'
+                     : '<span style="display:block;font-size:14.5px;margin-bottom:8px">'+esc(it.text)+'</span>';
+    }).join('');
+    var social = document.getElementById('footSocial');
+    if(social) social.innerHTML = items.filter(function(it){ return it.short; }).map(function(it){
+      return '<a href="'+esc(it.href)+'"'+linkAttrs(it)+' aria-label="'+esc(it.label)+'" title="'+esc(it.label)+'">'+it.short+'</a>';
+    }).join('');
+    // кнопки отправки заявки: только те каналы, что заполнены в CONTACTS
+    var row = document.getElementById('sendRow');
+    if(row){
+      var btns = [];
+      if(CONTACTS.whatsapp) btns.push('<button type="submit" class="btn primary" data-send="wa">Отправить в WhatsApp</button>');
+      if(CONTACTS.telegram) btns.push('<button type="submit" class="btn'+(btns.length?'':' primary')+'" data-send="tg">Написать в Telegram</button>');
+      if(CONTACTS.email)    btns.push('<button type="submit" class="btn'+(btns.length?'':' primary')+'" data-send="email">Отправить на email</button>');
+      row.innerHTML = btns.join('');
+      if(!btns.length){
+        var msg = document.getElementById('contactMsg');
+        if(msg) msg.textContent = 'Приём заявок скоро откроется.';
+      }
+    }
+  }
+  function renderTeam(){
+    var box = document.getElementById('teamGrid');
+    if(!box) return;
+    box.hidden = !TEAM.length;
+    box.innerHTML = TEAM.map(function(m){
+      var av = m.photo
+        ? '<img src="'+esc(m.photo)+'" alt="'+esc(m.name)+'" width="400" height="400" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;border-radius:var(--radius)">'
+        : '';
+      return '<div class="member"><div class="av">'+av+'</div><b>'+esc(m.name)+'</b><span>'+esc(m.role||'')+'</span></div>';
+    }).join('');
+  }
+  function setContactTopic(topic){
+    var sel = document.getElementById('cTopic');
+    if(!sel) return;
+    for(var i=0;i<sel.options.length;i++){
+      if(sel.options[i].text===topic){ sel.selectedIndex = i; return; }
+    }
+  }
+
+  var contactForm = document.getElementById('contactForm');
+  var lastSend = 'email';
+  contactForm.addEventListener('click', function(e){
+    var b = e.target.closest('[data-send]');
+    if(b) lastSend = b.dataset.send;
+  });
+  contactForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var msg = document.getElementById('contactMsg');
+    var via = (e.submitter && e.submitter.dataset && e.submitter.dataset.send) || lastSend;
+    var name = document.getElementById('cName').value.trim();
+    var reply = document.getElementById('cReply').value.trim();
+    var topic = document.getElementById('cTopic').value;
+    var text = document.getElementById('cText').value.trim();
+    if(!name || !reply){
+      msg.className = 'formmsg err';
+      msg.textContent = 'Укажите имя и как с вами связаться.';
+      document.getElementById(name ? 'cReply' : 'cName').focus();
+      return;
+    }
+    var body = 'Заявка с сайта Insight Medicine\nТема: '+topic+'\nИмя: '+name+'\nКонтакт: '+reply+(text ? '\n\n'+text : '');
+    msg.className = 'formmsg ok';
+    if(via==='wa' && CONTACTS.whatsapp){
+      window.open('https://wa.me/'+digits(CONTACTS.whatsapp)+'?text='+encodeURIComponent(body), '_blank', 'noopener');
+      msg.textContent = 'Открываем WhatsApp — нажмите «Отправить» в чате.';
+    } else if(via==='tg' && CONTACTS.telegram){
+      msg.textContent = 'Откроется чат Telegram — напишите туда тему и свой контакт.';
+      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(body).then(function(){
+        msg.textContent = 'Текст заявки скопирован. Вставьте его в открывшийся чат Telegram и отправьте.';
+      }, function(){});
+      window.open('https://t.me/'+CONTACTS.telegram.replace(/^@/,''), '_blank', 'noopener');
+    } else if(CONTACTS.email){
+      location.href = 'mailto:'+CONTACTS.email+'?subject='+encodeURIComponent('Заявка: '+topic)+'&body='+encodeURIComponent(body);
+      msg.textContent = 'Открываем почтовую программу — нажмите «Отправить» в письме. Если ничего не открылось, напишите нам на '+CONTACTS.email+'.';
+    }
+  });
+
+  renderContacts();
+  renderTeam();
 
   /* --- старт --- */
   renderAuthUI();
